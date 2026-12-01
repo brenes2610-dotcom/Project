@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+    <header th:replace="~{general/fragmentos :: header}"></header>
+
+    <section class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 th:text="#{encargos.titulo}">Mis encargos</h2>
+            <a th:href="@{/encargos/nuevo}" class="btn btn-primary" th:text="#{encargos.nuevo}">Solicitar un repuesto</a>
+        </div>
+        <p class="text-muted" th:text="#{encargos.descripcion}">Pide repuestos que no están en el catálogo y revisa la cotización de la tienda.</p>
+
+        <div class="alert alert-success" th:if="${todoOk}" th:text="${#messages.msgOrNull(todoOk) ?: todoOk}"></div>
+        <div class="alert alert-danger" th:if="${error}" th:text="${#messages.msgOrNull(error) ?: error}"></div>
+
+        <div class="alert alert-info" th:if="${#lists.isEmpty(encargos)}" th:text="#{encargos.vacio}">Todavía no has hecho encargos.</div>
+
+        <div class="table-responsive" th:unless="${#lists.isEmpty(encargos)}">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th th:text="#{tabla.fecha}">Fecha</th>
+                        <th th:text="#{tabla.vehiculo}">Vehículo</th>
+                        <th th:text="#{tabla.repuestoSolicitado}">Repuesto solicitado</th>
+                        <th th:text="#{tabla.estado}">Estado</th>
+                        <th th:text="#{tabla.respuesta}">Respuesta</th>
+                        <th th:text="#{tabla.acciones}">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="e : ${encargos}">
+                        <td th:text="${#temporals.format(e.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td th:text="${e.marca.nombre + ' ' + e.modelo + ' ' + e.anio}"></td>
+                        <td th:text="${e.descripcion}"></td>
+                        <!-- Fragmentos reutilizados también en la vista del administrador -->
+                        <td>
+                            <span th:fragment="estadoEncargo(e)" class="badge"
+                                  th:classappend="${e.estado == 'PENDIENTE'} ? 'text-bg-warning'
+                                      : (${e.estado == 'RESPONDIDO'} ? 'text-bg-info'
+                                      : (${e.estado == 'ACEPTADO'} ? 'text-bg-success' : 'text-bg-secondary'))"
+                                  th:text="#{${'encargo.estado.' + e.estado}}"></span>
+                        </td>
+                        <td th:fragment="respuestaEncargo(e)">
+                            <span th:if="${e.precio != null}"
+                                  th:text="#{encargos.cotizacion(${'₡' + #numbers.formatDecimal(e.precio, 1, 'COMMA', 2, 'POINT')}, ${e.diasEntrega})}"></span>
+                            <span th:if="${e.estado == 'NO_DISPONIBLE'}" th:text="${e.nota}"></span>
+                            <span class="text-muted" th:if="${e.estado == 'PENDIENTE'}"
+                                  th:text="#{encargos.sinRespuesta}">Esperando respuesta</span>
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2" th:if="${e.estado == 'RESPONDIDO'}">
+                                <form th:action="@{/encargos/{id}/aceptar(id=${e.id})}" method="post">
+                                    <button type="submit" class="btn btn-success btn-sm"
+                                            th:text="#{encargos.aceptar}">Aceptar</button>
+                                </form>
+                                <form th:action="@{/encargos/{id}/rechazar(id=${e.id})}" method="post">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm"
+                                            th:text="#{encargos.rechazar}">Rechazar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>

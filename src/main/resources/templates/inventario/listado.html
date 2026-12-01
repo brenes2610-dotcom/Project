@@ -15,24 +15,24 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
 <section class="container mt-4">
 
-    <h2 class="mb-3">Control de inventario</h2>
+    <h2 class="mb-3" th:text="#{inventario.titulo}">Control de inventario</h2>
      
        <div class="alert alert-success"
          th:if="${mensaje}"
-         th:text="${mensaje}">
+         th:text="${#messages.msgOrNull(mensaje) ?: mensaje}">
       </div>
 
      <div class="alert alert-danger"
      th:if="${error}"
-     th:text="${error}">
+     th:text="${#messages.msgOrNull(error) ?: error}">
     </div>
  
-    <p class="text-muted">
-        Consulte las existencias de los repuestos
-        y verifique los productos con stock bajo.
+    <p class="text-muted" th:text="#{inventario.descripcion}">
+        Consulta las existencias de los repuestos
+        y verifica los productos con stock bajo.
     </p>
 
-    <div class="alert alert-warning">
+    <div class="alert alert-warning" th:text="#{inventario.stockBajoInfo}">
         Los productos con 5 unidades o menos
         se consideran de stock bajo.
     </div>
@@ -43,12 +43,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
             <thead>
                 <tr>
-                    <th>Código</th>
-                    <th>Repuesto</th>
-                    <th>Categoría</th>
-                    <th>Marca</th>
-                    <th>Stock actual</th>
-                    <th>Estado</th>
+                    <th th:text="#{tabla.codigo}">Código</th>
+                    <th th:text="#{tabla.repuesto}">Repuesto</th>
+                    <th th:text="#{tabla.categoria}">Categoría</th>
+                    <th th:text="#{tabla.marca}">Marca</th>
+                    <th th:text="#{tabla.stockActual}">Stock actual</th>
+                    <th th:text="#{tabla.estado}">Estado</th>
                 </tr>
             </thead>
 
@@ -68,17 +68,17 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
                     <td>
                         <span class="badge bg-danger"
-                              th:if="${producto.stock == 0}">
+                              th:if="${producto.stock == 0}" th:text="#{comun.agotado}">
                             Agotado
                         </span>
 
                         <span class="badge bg-warning text-dark"
-                              th:if="${producto.stock > 0 and producto.stock <= 5}">
+                              th:if="${producto.stock > 0 and producto.stock <= 5}" th:text="#{inventario.stockBajo}">
                             Stock bajo
                         </span>
 
                         <span class="badge bg-success"
-                              th:if="${producto.stock > 5}">
+                              th:if="${producto.stock > 5}" th:text="#{comun.disponible}">
                             Disponible
                         </span>
                     </td>
@@ -92,7 +92,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     </div>
 
     <div class="alert alert-info"
-         th:if="${#lists.isEmpty(productos)}">
+         th:if="${#lists.isEmpty(productos)}" th:text="#{productos.vacio}">
         No hay repuestos registrados.
     </div>
 
@@ -100,20 +100,20 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
     <div class="card-body">
 
-        <h4 class="mb-3">Registrar movimiento de inventario</h4>
+        <h4 class="mb-3" th:text="#{inventario.registrarTitulo}">Registrar movimiento de inventario</h4>
 
         <form th:action="@{/inventario/registrar}" method="post">
 
             <div class="row g-3">
 
                 <div class="col-md-4">
-                    <label class="form-label">Repuesto</label>
+                    <label class="form-label" th:text="#{form.repuesto}">Repuesto</label>
 
                     <select name="productoId"
                             class="form-select"
                             required>
 
-                        <option value="">Seleccione un repuesto</option>
+                        <option value="" th:text="#{inventario.seleccionaRepuesto}">Selecciona un repuesto</option>
 
                         <option th:each="producto : ${productos}"
                                 th:value="${producto.id}"
@@ -124,21 +124,21 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label">Tipo de movimiento</label>
+                    <label class="form-label" th:text="#{form.tipoMovimiento}">Tipo de movimiento</label>
 
                     <select name="tipo"
                             class="form-select"
                             required>
 
-                        <option value="">Seleccione una opción</option>
-                        <option value="ENTRADA">Entrada de mercadería</option>
-                        <option value="AJUSTE">Ajuste de stock</option>
+                        <option value="" th:text="#{comun.seleccionaOpcion}">Selecciona una opción</option>
+                        <option value="ENTRADA" th:text="#{inventario.tipoEntrada}">Entrada de mercadería</option>
+                        <option value="AJUSTE" th:text="#{inventario.tipoAjuste}">Ajuste de stock</option>
 
                     </select>
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label">Cantidad</label>
+                    <label class="form-label" th:text="#{form.cantidad}">Cantidad</label>
 
                     <input type="number"
                            name="cantidad"
@@ -146,7 +146,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                            min="0"
                            required>
 
-                    <div class="form-text">
+                    <div class="form-text" th:text="#{inventario.ayudaCantidad}">
                         Entrada: unidades a sumar.
                         Ajuste: existencia final.
                     </div>
@@ -154,7 +154,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
                 <div class="col-md-2 d-flex align-items-end">
                     <button type="submit"
-                            class="btn btn-primary w-100">
+                            class="btn btn-primary w-100" th:text="#{inventario.registrar}">
                         Registrar
                     </button>
                 </div>
@@ -168,7 +168,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 </div>
 
 <a class="btn btn-secondary mb-4"
-   th:href="@{/inventario/historial}">
+   th:href="@{/inventario/historial}" th:text="#{inventario.verHistorial}">
     Ver historial de movimientos
 </a>
 

@@ -43,15 +43,16 @@ public class MovimientoInventarioService {
 public void registrarMovimiento(Long productoId,
         String tipo, int cantidad, String correo) {
 
-    Producto producto = productoRepository.findById(productoId)
+    // Con bloqueo: si se vende el repuesto mientras se registra la entrada, no se pierde ninguna de las dos
+    Producto producto = productoRepository.findParaActualizarById(productoId)
             .orElseThrow(() -> new IllegalArgumentException(
-                    "El repuesto no existe"));
+                    "error.repuestoNoExiste"));
 
     Usuario usuario = usuarioRepository.findByCorreo(correo);
 
     if (usuario == null) {
         throw new IllegalArgumentException(
-                "El usuario responsable no existe");
+                "error.usuarioNoEncontrado");
     }
 
     int stockAnterior = producto.getStock();
@@ -61,7 +62,7 @@ public void registrarMovimiento(Long productoId,
 
         if (cantidad <= 0) {
             throw new IllegalArgumentException(
-                    "La cantidad debe ser mayor que cero");
+                    "error.cantidadPositiva");
         }
 
         stockNuevo = stockAnterior + cantidad;
@@ -70,14 +71,14 @@ public void registrarMovimiento(Long productoId,
 
         if (cantidad < 0) {
             throw new IllegalArgumentException(
-                    "El stock no puede ser negativo");
+                    "error.stockNegativo");
         }
 
         stockNuevo = cantidad;
 
     } else {
         throw new IllegalArgumentException(
-                "Tipo de movimiento no válido");
+                "error.tipoMovimientoInvalido");
     }
 
     producto.setStock(stockNuevo);

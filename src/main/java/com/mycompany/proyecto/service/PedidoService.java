@@ -45,15 +45,15 @@ public class PedidoService {
     @Transactional
     public Pedido confirmarPedido(String correo, String direccionEntrega, String metodoPago) {
         if (direccionEntrega == null || direccionEntrega.isBlank()) {
-            throw new IllegalArgumentException("La dirección de entrega es obligatoria");
+            throw new IllegalArgumentException("error.direccionObligatoria");
         }
         if (metodoPago == null || !METODOS_PAGO.contains(metodoPago)) {
-            throw new IllegalArgumentException("Seleccioná un método de pago válido");
+            throw new IllegalArgumentException("error.metodoPagoInvalido");
         }
 
         Carrito carrito = carritoService.obtenerCarrito(correo);
         if (carrito.getItems().isEmpty()) {
-            throw new IllegalStateException("Tu carrito está vacío");
+            throw new IllegalStateException("error.carritoVacio");
         }
 
         Pedido pedido = new Pedido();
@@ -63,15 +63,13 @@ public class PedidoService {
         pedido.setDireccionEntrega(direccionEntrega.trim());
         pedido.setMetodoPago(metodoPago);
 
-        // Aqui existe una Condición de carrera: si dos clientes compran el mismo repuesto al mismo tiempo, se puede vender más de lo que hay en stock
         BigDecimal total = BigDecimal.ZERO;
         for (CarritoItem item : carrito.getItems()) {
             Producto producto = productoRepository.findById(item.getProducto().getId())
-                    .orElseThrow(() -> new IllegalStateException("Un repuesto ya no existe"));
+                    .orElseThrow(() -> new IllegalStateException("error.repuestoYaNoExiste"));
 
             if (!producto.isActivo() || item.getCantidad() > producto.getStock()) {
-                throw new IllegalStateException("No hay stock suficiente de "
-                        + producto.getNombre() + " (disponible: " + producto.getStock() + ")");
+                throw new IllegalStateException("error.stockInsuficiente");
             }
 
             DetallePedido detalle = new DetallePedido();
@@ -81,8 +79,11 @@ public class PedidoService {
             detalle.setPrecioUnitario(producto.getPrecio());
             pedido.getDetalles().add(detalle);
 
-            producto.setStock(producto.getStock() - item.getCantidad());
-            productoRepository.save(producto);
+            // El if de arriba usa el stock leído al cargar el carrito; el descuento real
+            // se valida en la BD para que dos compras al mismo tiempo no vendan de más
+            if (productoRepository.descontarStock(producto.getId(), item.getCantidad()) == 0) {
+                throw new IllegalStateException("error.stockInsuficiente");
+            }
 
             total = total.add(detalle.getSubtotal());
         }
@@ -150,15 +151,43 @@ public void cambiarEstado(Long idPedido, String nuevoEstado) {
     if (nuevoEstado == null
             || !estadosPermitidos.contains(nuevoEstado)) {
         throw new IllegalArgumentException(
-                "El estado seleccionado no es válido");
+                "error.estadoInvalido");
     }
 
     Pedido pedido = pedidoRepository.findById(idPedido)
             .orElseThrow(() -> new IllegalArgumentException(
-                    "El pedido no existe"));
+                    "error.pedidoNoExiste"));
+
+    if (nuevoEstado.equals(pedido.getEstado())) {
+        return;
+    }
+    // Un pedido cancelado ya devolvió su stock; reactivarlo lo descontaría dos veces
+    if ("CANCELADO".equals(pedido.getEstado())) {
+        throw new IllegalStateException("error.pedidoCancelado");
+    }
+    if ("CANCELADO".equals(nuevoEstado)) {
+        for (DetallePedido detalle : pedido.getDetalles()) {
+            productoRepository.devolverStock(detalle.getProducto().getId(), detalle.getCantidad());
+        }
+    }
 
     pedido.setEstado(nuevoEstado);
     pedidoRepository.save(pedido);
+}
+
+// HU16: el cliente cancela su propio pedido solo mientras siga pendiente
+@Transactional
+public void cancelarDeCliente(Long idPedido, String correo) {
+
+    Pedido pedido = pedidoRepository.findByIdAndUsuarioCorreo(idPedido, correo)
+            .orElseThrow(() -> new IllegalArgumentException(
+                    "error.pedidoNoExiste"));
+
+    if (!"PENDIENTE".equals(pedido.getEstado())) {
+        throw new IllegalStateException("error.soloPendiente");
+    }
+
+    cambiarEstado(idPedido, "CANCELADO");
 }
 
 }

@@ -85,8 +85,52 @@ CREATE TABLE detalle_pedido (
     FOREIGN KEY (producto_id) REFERENCES producto(id)
 );
 
+-- Inventario: entradas y ajustes de stock (tabla transaccional)
+CREATE TABLE movimiento_inventario (
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    producto_id     BIGINT NOT NULL,
+    usuario_id      BIGINT NOT NULL,
+    tipo            VARCHAR(20) NOT NULL,
+    cantidad        INT NOT NULL,
+    stock_anterior  INT NOT NULL,
+    stock_nuevo     INT NOT NULL,
+    fecha           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (producto_id) REFERENCES producto(id),
+    FOREIGN KEY (usuario_id) REFERENCES usuario(id)
+);
+
+-- HU-17 y HU-18: encargos de repuestos que no están en el catálogo
+CREATE TABLE encargo (
+    id               BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id       BIGINT NOT NULL,
+    marca_id         BIGINT NOT NULL,
+    modelo           VARCHAR(60) NOT NULL,
+    anio             INT NOT NULL,
+    descripcion      TEXT NOT NULL,
+    estado           VARCHAR(20) NOT NULL DEFAULT 'PENDIENTE',
+    precio           DECIMAL(10,2),
+    dias_entrega     INT,
+    nota             VARCHAR(255),
+    fecha            DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_respuesta  DATETIME,
+    FOREIGN KEY (usuario_id) REFERENCES usuario(id),
+    FOREIGN KEY (marca_id) REFERENCES marca(id)
+);
+
 -- Datos iniciales
 INSERT INTO rol (nombre) VALUES ('ADMIN'), ('CLIENTE'), ('ENCARGADO');
+
+-- Usuarios de prueba (contraseñas en BCrypt; en texto plano están en el README)
+INSERT INTO usuario (nombre, correo, password, telefono, rol_id) VALUES
+  ('Administrador Off Road', 'admin@offroad4x4.com',
+   '$2a$10$98Z2xjI811NKnknwKvUPzeDbPRRURa0oTcyHn7f7mBTlkrAHCUY4K', '8888-0001',
+   (SELECT id FROM rol WHERE nombre = 'ADMIN')),
+  ('Encargado de Bodega', 'encargado@offroad4x4.com',
+   '$2a$10$9ORsAPU7b.1MQdf6.t4XCuaTm.SmHB0c1ArQoUN6p0vkKj9oJjyxC', '8888-0002',
+   (SELECT id FROM rol WHERE nombre = 'ENCARGADO')),
+  ('Cliente de Prueba', 'cliente@offroad4x4.com',
+   '$2a$10$3RQtQGipoVRUR76vdVhPwuf9a6eVko5dMtCCwOukBT6SyHRsUopw2', '8888-0003',
+   (SELECT id FROM rol WHERE nombre = 'CLIENTE'));
 
 INSERT INTO categoria (nombre) VALUES
   ('Luces LED'), ('Winches y accesorios'), ('Suspensión'),

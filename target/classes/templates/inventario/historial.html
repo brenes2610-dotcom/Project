@@ -15,15 +15,15 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
 <section class="container mt-4">
 
-    <h2 class="mb-3">Historial de movimientos</h2>
+    <h2 class="mb-3" th:text="#{movimientos.titulo}">Historial de movimientos</h2>
 
-    <p class="text-muted">
-        Consulte las entradas y ajustes realizados
+    <p class="text-muted" th:text="#{movimientos.descripcion}">
+        Consulta las entradas y ajustes realizados
         en el inventario de repuestos.
     </p>
 
     <a class="btn btn-secondary mb-3"
-       th:href="@{/inventario}">
+       th:href="@{/inventario}" th:text="#{inventario.volver}">
         Volver al inventario
     </a>
 
@@ -33,14 +33,14 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
             <thead>
                 <tr>
-                    <th>Fecha</th>
-                    <th>Código</th>
-                    <th>Repuesto</th>
-                    <th>Tipo</th>
-                    <th>Cantidad</th>
-                    <th>Stock anterior</th>
-                    <th>Stock nuevo</th>
-                    <th>Responsable</th>
+                    <th th:text="#{tabla.fecha}">Fecha</th>
+                    <th th:text="#{tabla.codigo}">Código</th>
+                    <th th:text="#{tabla.repuesto}">Repuesto</th>
+                    <th th:text="#{tabla.tipo}">Tipo</th>
+                    <th th:text="#{tabla.cantidad}">Cantidad</th>
+                    <th th:text="#{tabla.stockAnterior}">Stock anterior</th>
+                    <th th:text="#{tabla.stockNuevo}">Stock nuevo</th>
+                    <th th:text="#{tabla.responsable}">Responsable</th>
                 </tr>
             </thead>
 
@@ -48,7 +48,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
                 <tr th:each="movimiento : ${movimientos}">
 
-                    <td th:text="${movimiento.fecha}"></td>
+                    <td th:text="${#temporals.format(movimiento.fecha, 'dd/MM/yyyy HH:mm')}"></td>
 
                     <td th:text="${movimiento.producto.codigo}"></td>
 
@@ -56,12 +56,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
                     <td>
                         <span class="badge bg-success"
-                              th:if="${movimiento.tipo == 'ENTRADA'}">
+                              th:if="${movimiento.tipo == 'ENTRADA'}" th:text="#{movimiento.ENTRADA}">
                             Entrada
                         </span>
 
                         <span class="badge bg-primary"
-                              th:if="${movimiento.tipo == 'AJUSTE'}">
+                              th:if="${movimiento.tipo == 'AJUSTE'}" th:text="#{movimiento.AJUSTE}">
                             Ajuste
                         </span>
                     </td>
@@ -83,7 +83,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     </div>
 
     <div class="alert alert-info"
-         th:if="${#lists.isEmpty(movimientos)}">
+         th:if="${#lists.isEmpty(movimientos)}" th:text="#{movimientos.vacio}">
         Todavía no hay movimientos de inventario registrados.
     </div>
 

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+    <header th:replace="~{general/fragmentos :: header}"></header>
+
+    <section class="container mt-4" style="max-width:760px">
+        <h2 class="mb-2" th:text="#{encargos.formTitulo}">Solicitar un repuesto por encargo</h2>
+        <p class="text-muted" th:text="#{encargos.formTexto}">Indica tu vehículo y la pieza que necesitas. La tienda te responderá con el precio y el tiempo de entrega.</p>
+
+        <div class="alert alert-danger" th:if="${error}" th:text="${#messages.msgOrNull(error) ?: error}"></div>
+
+        <div class="card">
+            <div class="card-body">
+                <form th:action="@{/encargos/guardar}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <label class="form-label" for="marca" th:text="#{form.marcaVehiculo}">Marca del vehículo</label>
+                            <select id="marca" name="marca" class="form-select" required>
+                                <option value="" th:text="#{comun.seleccionaOpcion}">Selecciona una opción</option>
+                                <option th:each="m : ${marcas}" th:value="${m.id}" th:text="${m.nombre}"
+                                        th:selected="${m.id == marcaSel}"></option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" for="modelo" th:text="#{encargos.modelo}">Modelo</label>
+                            <input type="text" id="modelo" name="modelo" class="form-control"
+                                   maxlength="60" required th:value="${modelo}">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label" for="anio" th:text="#{encargos.anio}">Año</label>
+                            <input type="number" id="anio" name="anio" class="form-control" min="1950"
+                                   th:max="${#temporals.year(#temporals.createNow()) + 1}" required th:value="${anio}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="descripcion" th:text="#{encargos.pieza}">Repuesto que necesitas</label>
+                            <textarea id="descripcion" name="descripcion" class="form-control" rows="3"
+                                      maxlength="1000" required th:placeholder="#{encargos.piezaPlaceholder}"
+                                      th:text="${descripcion}"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary" th:text="#{encargos.enviar}">Enviar solicitud</button>
+                        <a th:href="@{/encargos}" class="btn btn-secondary" th:text="#{comun.cancelar}">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>

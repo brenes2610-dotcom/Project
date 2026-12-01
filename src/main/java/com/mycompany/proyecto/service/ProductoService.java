@@ -55,36 +55,36 @@ public Producto guardar(Producto producto) {
     if (producto.getCodigo() == null
             || producto.getCodigo().isBlank()) {
         throw new IllegalArgumentException(
-                "El código del repuesto es obligatorio");
+                "error.codigoObligatorio");
     }
 
     if (producto.getNombre() == null
             || producto.getNombre().isBlank()) {
         throw new IllegalArgumentException(
-                "El nombre del repuesto es obligatorio");
+                "error.nombreObligatorio");
     }
 
     if (producto.getPrecio() == null
             || producto.getPrecio().compareTo(BigDecimal.ZERO) <= 0) {
         throw new IllegalArgumentException(
-                "El precio debe ser mayor que cero");
+                "error.precioInvalido");
     }
 
     if (producto.getStock() < 0) {
         throw new IllegalArgumentException(
-                "El stock no puede ser negativo");
+                "error.stockNegativo");
     }
 
     if (producto.getCategoria() == null
             || producto.getCategoria().getId() == null) {
         throw new IllegalArgumentException(
-                "Debe seleccionar una categoría");
+                "error.categoriaObligatoria");
     }
 
     if (producto.getMarca() == null
             || producto.getMarca().getId() == null) {
         throw new IllegalArgumentException(
-                "Debe seleccionar una marca");
+                "error.marcaObligatoria");
     }
 
     return productoRepository.save(producto);
@@ -94,7 +94,7 @@ public Producto guardar(Producto producto) {
     public void desactivar(Long id) {
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "El repuesto no existe"));
+                        "error.repuestoNoExiste"));
 
         producto.setActivo(false);
         productoRepository.save(producto);
@@ -105,7 +105,7 @@ public void activar(Long id) {
 
     Producto producto = productoRepository.findById(id)
             .orElseThrow(() -> new IllegalArgumentException(
-                    "El repuesto no existe"));
+                    "error.repuestoNoExiste"));
 
     producto.setActivo(true);
     productoRepository.save(producto);

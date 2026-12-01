@@ -40,6 +40,9 @@ public class UsuarioService {
             if (rolCliente == null) {
                 throw new IllegalStateException("No existe el rol CLIENTE en la base de datos");
             }
+            // El formulario podría traer un id ajeno; sin esto save() sobrescribiría esa cuenta
+            usuario.setId(null);
+            usuario.setActivo(true);
             usuario.setRol(rolCliente);
             usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
             return usuarioRepository.save(usuario);

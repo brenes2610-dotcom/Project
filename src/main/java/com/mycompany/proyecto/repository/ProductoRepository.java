@@ -5,10 +5,13 @@
 package com.mycompany.proyecto.repository;
 
 import com.mycompany.proyecto.domain.Producto;
+import jakarta.persistence.LockModeType;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 /**
@@ -28,4 +31,19 @@ public interface ProductoRepository extends JpaRepository<Producto, Long>{
                            @Param("idMarca") Long idMarca,
                            @Param("precioMin") BigDecimal precioMin,
                            @Param("precioMax") BigDecimal precioMax);
+
+    // Descuenta solo si alcanza el stock; la BD lo hace en un paso, así dos compras simultáneas no venden de más
+    @Modifying
+    @Query("UPDATE Producto p SET p.stock = p.stock - :cantidad "
+            + "WHERE p.id = :id AND p.activo = true AND p.stock >= :cantidad")
+    int descontarStock(@Param("id") Long id, @Param("cantidad") int cantidad);
+
+    // Devuelve al inventario las unidades de un pedido cancelado
+    @Modifying
+    @Query("UPDATE Producto p SET p.stock = p.stock + :cantidad WHERE p.id = :id")
+    int devolverStock(@Param("id") Long id, @Param("cantidad") int cantidad);
+
+    // Bloquea la fila (SELECT ... FOR UPDATE) hasta que termine la transacción
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    Optional<Producto> findParaActualizarById(Long id);
 }

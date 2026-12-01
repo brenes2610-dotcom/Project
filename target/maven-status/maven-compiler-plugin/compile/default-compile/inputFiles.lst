@@ -1,39 +1,48 @@
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\config\SecurityConfig.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\controller\AuthController.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\controller\CarritoController.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\controller\CatalogoController.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\controller\CompraController.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\controller\HistorialdepedidoController.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\controller\HomeController.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\controller\InventarioController.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\controller\PedidoAdminController.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\controller\ProductoAdminController.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\controller\ReporteVentasController.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\domain\Carrito.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\domain\CarritoItem.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\domain\Categoria.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\domain\DetallePedido.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\domain\Marca.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\domain\MovimientoInventario.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\domain\Pedido.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\domain\Producto.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\domain\Rol.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\domain\Usuario.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\Proyecto.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\repository\CarritoRepository.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\repository\CategoriaRepository.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\repository\MarcaRepository.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\repository\MovimientoInventarioRepository.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\repository\PedidoRepository.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\repository\ProductoRepository.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\repository\RolRepository.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\repository\UsuarioRepository.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\service\CarritoService.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\service\CategoriaService.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\service\MarcaService.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\service\MovimientoInventarioService.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\service\PedidoService.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\service\ProductoService.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\service\ReporteVentasService.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\service\UserDetailsServiceImpl.java
-C:\Users\jurge\Desktop\Avance 2\Project\src\main\java\com\mycompany\proyecto\service\UsuarioService.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\config\IdiomaConfig.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\config\SecurityConfig.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\AuthController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\CarritoController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\CatalogoController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\CategoriaAdminController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\CompraController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\ComprobanteController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\EncargoAdminController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\EncargoController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\HistorialdepedidoController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\HomeController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\InventarioController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\PedidoAdminController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\ProductoAdminController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\controller\ReporteVentasController.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\Carrito.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\CarritoItem.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\Categoria.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\DetallePedido.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\Encargo.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\Marca.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\MovimientoInventario.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\Pedido.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\Producto.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\Rol.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\domain\Usuario.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\Proyecto.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\repository\CarritoRepository.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\repository\CategoriaRepository.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\repository\EncargoRepository.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\repository\MarcaRepository.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\repository\MovimientoInventarioRepository.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\repository\PedidoRepository.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\repository\ProductoRepository.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\repository\RolRepository.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\repository\UsuarioRepository.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\CarritoService.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\CategoriaService.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\ComprobanteService.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\EncargoService.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\MarcaService.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\MovimientoInventarioService.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\PedidoService.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\ProductoService.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\ReporteVentasService.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\UserDetailsServiceImpl.java
+C:\Projects\Project\src\main\java\com\mycompany\proyecto\service\UsuarioService.java

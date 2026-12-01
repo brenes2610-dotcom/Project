@@ -67,12 +67,16 @@ public String registrar(
                 principal.getName());
 
         redirect.addFlashAttribute("mensaje",
-                "Movimiento registrado correctamente");
+                "inventario.msg.registrado");
+
+    } catch (IllegalArgumentException | IllegalStateException e) {
+
+        redirect.addFlashAttribute("error", e.getMessage());
 
     } catch (Exception e) {
 
         redirect.addFlashAttribute("error",
-                "No fue posible registrar el movimiento");
+                "inventario.error.registrar");
     }
 
     return "redirect:/inventario";

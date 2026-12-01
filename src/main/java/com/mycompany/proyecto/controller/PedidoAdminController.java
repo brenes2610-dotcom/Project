@@ -70,12 +70,16 @@ public String cambiarEstado(
         pedidoService.cambiarEstado(id, estado);
 
         redirect.addFlashAttribute("mensaje",
-                "Estado del pedido actualizado correctamente");
+                "pedidos.msg.estadoActualizado");
+
+    } catch (IllegalArgumentException | IllegalStateException e) {
+
+        redirect.addFlashAttribute("error", e.getMessage());
 
     } catch (Exception e) {
 
         redirect.addFlashAttribute("error",
-                "No fue posible actualizar el estado del pedido");
+                "pedidos.error.estado");
     }
 
     return "redirect:/admin/pedidos";

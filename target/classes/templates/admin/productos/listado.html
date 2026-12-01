@@ -13,10 +13,10 @@
         <div class="d-flex justify-content-between
                     align-items-center mb-3">
 
-            <h2>Gestión de repuestos</h2>
+            <h2 th:text="#{productos.titulo}">Gestión de repuestos</h2>
 
             <a th:href="@{/admin/productos/nuevo}"
-               class="btn btn-primary">
+               class="btn btn-primary" th:text="#{productos.agregar}">
                 Agregar repuesto
             </a>
 
@@ -24,16 +24,16 @@
 
         <div class="alert alert-success"
              th:if="${mensaje}"
-             th:text="${mensaje}">
+             th:text="${#messages.msgOrNull(mensaje) ?: mensaje}">
         </div>
 
         <div class="alert alert-danger"
              th:if="${error}"
-             th:text="${error}">
+             th:text="${#messages.msgOrNull(error) ?: error}">
         </div>
 
         <div class="alert alert-info"
-             th:if="${#lists.isEmpty(productos)}">
+             th:if="${#lists.isEmpty(productos)}" th:text="#{productos.vacio}">
             No hay repuestos registrados.
         </div>
 
@@ -44,14 +44,14 @@
 
                 <thead>
                     <tr>
-                        <th>Código</th>
-                        <th>Repuesto</th>
-                        <th>Categoría</th>
-                        <th>Marca</th>
-                        <th>Precio</th>
-                        <th>Stock</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
+                        <th th:text="#{tabla.codigo}">Código</th>
+                        <th th:text="#{tabla.repuesto}">Repuesto</th>
+                        <th th:text="#{tabla.categoria}">Categoría</th>
+                        <th th:text="#{tabla.marca}">Marca</th>
+                        <th th:text="#{tabla.precio}">Precio</th>
+                        <th th:text="#{tabla.stock}">Stock</th>
+                        <th th:text="#{tabla.estado}">Estado</th>
+                        <th th:text="#{tabla.acciones}">Acciones</th>
                     </tr>
                 </thead>
 
@@ -75,12 +75,12 @@
 
                         <td>
                             <span class="badge text-bg-success"
-                                  th:if="${producto.activo}">
+                                  th:if="${producto.activo}" th:text="#{comun.activo}">
                                 Activo
                             </span>
 
                             <span class="badge text-bg-secondary"
-                                  th:unless="${producto.activo}">
+                                  th:unless="${producto.activo}" th:text="#{comun.inactivo}">
                                 Inactivo
                             </span>
                         </td>
@@ -88,7 +88,7 @@
                         <td>
                             <a class="btn btn-primary btn-sm"
                                th:href="@{/admin/productos/editar/{id}
-                               (id=${producto.id})}">
+                               (id=${producto.id})}" th:text="#{comun.editar}">
                                 Editar
                             </a>
 
@@ -99,7 +99,7 @@
                                   class="d-inline">
 
                                 <button type="submit"
-                                        class="btn btn-danger btn-sm">
+                                        class="btn btn-danger btn-sm" th:text="#{comun.desactivar}">
                                     Desactivar
                                 </button>
                                 </form>
@@ -110,7 +110,7 @@
       class="d-inline">
 
     <button type="submit"
-            class="btn btn-success btn-sm">
+            class="btn btn-success btn-sm" th:text="#{comun.activar}">
         Activar
     </button>
 
@@ -128,7 +128,7 @@
         </div>
 
         <a th:href="@{/admin}"
-           class="btn btn-secondary mt-3">
+           class="btn btn-secondary mt-3" th:text="#{comun.volverPanel}">
             Volver al panel
         </a>
 

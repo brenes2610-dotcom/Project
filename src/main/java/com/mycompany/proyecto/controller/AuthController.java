@@ -37,7 +37,7 @@ public class AuthController {
     @PostMapping("/registro")
     public String registrar(@ModelAttribute Usuario usuario, Model model) {
         if (usuarioService.correoExiste(usuario.getCorreo())) {
-            model.addAttribute("error", "Ese correo ya está registrado");
+            model.addAttribute("error", "error.correoRegistrado");
             return "registro";
         }
         usuarioService.registrarCliente(usuario);

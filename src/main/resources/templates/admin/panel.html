@@ -7,9 +7,9 @@
    
 <section class="container mt-5">
 
-    <h1 class="mb-3">Panel de administración</h1>
+    <h1 class="mb-3" th:text="#{panel.titulo}">Panel de administración</h1>
 
-    <p class="text-muted">
+    <p class="text-muted" th:text="#{panel.descripcion}">
         Administra los repuestos y la información
         de Off Road Parts 4x4.
     </p>
@@ -17,17 +17,17 @@
     <div class="card mt-4">
         <div class="card-body">
 
-            <h5 class="card-title">
+            <h5 class="card-title" th:text="#{panel.repuestos}">
                 Gestión de repuestos
             </h5>
 
-            <p class="card-text">
+            <p class="card-text" th:text="#{panel.repuestosTexto}">
                 Registra, modifica y desactiva los
                 repuestos disponibles en el catálogo.
             </p>
 
             <a th:href="@{/admin/productos}"
-               class="btn btn-primary">
+               class="btn btn-primary" th:text="#{panel.repuestosBoton}">
                 Gestionar repuestos
             </a>
 
@@ -37,18 +37,18 @@
            <div class="card mt-4">
            <div class="card-body">
 
-                <h5 class="card-title">
+                <h5 class="card-title" th:text="#{panel.pedidos}">
                       Gestión de pedidos
                 </h5>
 
-                    <p class="card-text">
+                    <p class="card-text" th:text="#{panel.pedidosTexto}">
                        Consulta los pedidos de los clientes,
                         filtra por estado y fecha, y actualiza
                         el estado de cada pedido.
                     </p>
 
                    <a th:href="@{/admin/pedidos}"
-                        class="btn btn-primary">
+                        class="btn btn-primary" th:text="#{panel.pedidosBoton}">
                            Gestionar pedidos
                       </a>
 
@@ -57,22 +57,39 @@
     
                 <div class="card mt-4">
                <div class="card-body">
-                        <h5 class="card-title">
+                        <h5 class="card-title" th:text="#{panel.reporte}">
                     Reporte de ventas
                     </h5>
-                 <p class="card-text">
-                     Consulte las ventas por período
+                 <p class="card-text" th:text="#{panel.reporteTexto}">
+                     Consulta las ventas por período
                       y los repuestos más vendidos
                       para apoyar las decisiones de abastecimiento.
                   </p>
               <a th:href="@{/admin/reportes/ventas}"
-                  class="btn btn-primary">
+                  class="btn btn-primary" th:text="#{panel.reporteBoton}">
                        Ver reporte de ventas
                </a>
 
     </div>
 </div>
 
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title" th:text="#{panel.categorias}">Gestión de categorías</h5>
+            <p class="card-text" th:text="#{panel.categoriasTexto}">Crea, edita y desactiva las categorías del catálogo.</p>
+            <a th:href="@{/admin/categorias}" class="btn btn-primary"
+               th:text="#{panel.categoriasBoton}">Gestionar categorías</a>
+        </div>
+    </div>
+
+    <div class="card mt-4 mb-4">
+        <div class="card-body">
+            <h5 class="card-title" th:text="#{panel.encargos}">Encargos de clientes</h5>
+            <p class="card-text" th:text="#{panel.encargosTexto}">Responde las solicitudes de repuestos que no están en el catálogo con precio y tiempo de entrega.</p>
+            <a th:href="@{/admin/encargos}" class="btn btn-primary"
+               th:text="#{panel.encargosBoton}">Ver encargos</a>
+        </div>
+    </div>
 
 </section>
 

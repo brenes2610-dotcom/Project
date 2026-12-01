@@ -57,7 +57,7 @@ public class CatalogoController {
                           RedirectAttributes redirectAttributes) {
         Optional<Producto> repuesto = productoService.buscarActivo(id);
         if (repuesto.isEmpty()) {
-            redirectAttributes.addFlashAttribute("error", "El repuesto solicitado no existe");
+            redirectAttributes.addFlashAttribute("error", "error.repuestoNoExiste");
             return "redirect:/catalogo";
         }
         model.addAttribute("repuesto", repuesto.get());

@@ -34,7 +34,7 @@ public class CarritoService {
     public Carrito obtenerCarrito(String correo) {
         Usuario usuario = usuarioRepository.findByCorreo(correo);
         if (usuario == null) {
-            throw new IllegalArgumentException("Usuario no encontrado");
+            throw new IllegalArgumentException("error.usuarioNoEncontrado");
         }
         return carritoRepository.findByUsuarioId(usuario.getId()).orElseGet(() -> {
             Carrito nuevo = new Carrito();
@@ -46,13 +46,12 @@ public class CarritoService {
     @Transactional
     public void agregar(String correo, Long idProducto, int cantidad) {
         if (cantidad < 1) {
-            throw new IllegalArgumentException("La cantidad debe ser al menos 1");
+            throw new IllegalArgumentException("error.cantidadMinima");
         }
         Producto producto = productoRepository.findByIdAndActivoTrue(idProducto)
-                .orElseThrow(() -> new IllegalArgumentException("El repuesto no existe"));
-        /*Considerar Usar <=por si el stock se agrega como -1 no se caiga el programa*/
-        if (producto.getStock() == 0) {
-            throw new IllegalStateException("El repuesto está agotado");
+                .orElseThrow(() -> new IllegalArgumentException("error.repuestoNoExiste"));
+        if (producto.getStock() <= 0) {
+            throw new IllegalStateException("error.repuestoAgotado");
         }
 
         Carrito carrito = obtenerCarrito(correo);
@@ -100,13 +99,12 @@ public class CarritoService {
                 .filter(i -> i.getId().equals(idItem))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "El artículo no está en tu carrito"));
+                        "error.itemNoEnCarrito"));
     }
 
     private void validarStock(Producto producto, int cantidad) {
         if (cantidad > producto.getStock()) {
-            throw new IllegalStateException(
-                    "La cantidad supera el stock disponible (" + producto.getStock() + ")");
+            throw new IllegalStateException("error.stockSuperado");
         }
     }
 }

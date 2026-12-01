@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+    <header th:replace="~{general/fragmentos :: header}"></header>
+
+    <section class="container mt-4">
+        <h2 class="mb-2" th:text="#{encargos.admin.titulo}">Encargos de clientes</h2>
+        <p class="text-muted" th:text="#{encargos.admin.descripcion}">Los encargos pendientes aparecen primero. Responde con precio y tiempo de entrega, o márcalos como no disponibles.</p>
+
+        <div class="alert alert-success" th:if="${mensaje}" th:text="${#messages.msgOrNull(mensaje) ?: mensaje}"></div>
+        <div class="alert alert-danger" th:if="${error}" th:text="${#messages.msgOrNull(error) ?: error}"></div>
+
+        <div class="alert alert-info" th:if="${#lists.isEmpty(encargos)}" th:text="#{encargos.admin.vacio}">No hay encargos.</div>
+
+        <div class="table-responsive" th:unless="${#lists.isEmpty(encargos)}">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th th:text="#{tabla.fecha}">Fecha</th>
+                        <th th:text="#{tabla.cliente}">Cliente</th>
+                        <th th:text="#{tabla.vehiculo}">Vehículo</th>
+                        <th th:text="#{tabla.repuestoSolicitado}">Repuesto solicitado</th>
+                        <th th:text="#{tabla.estado}">Estado</th>
+                        <th th:text="#{tabla.respuesta}">Respuesta</th>
+                        <th th:text="#{tabla.acciones}">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="e : ${encargos}">
+                        <td th:text="${#temporals.format(e.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td>
+                            <span th:text="${e.usuario.nombre}"></span><br>
+                            <small class="text-muted" th:text="${e.usuario.correo}"></small>
+                        </td>
+                        <td th:text="${e.marca.nombre + ' ' + e.modelo + ' ' + e.anio}"></td>
+                        <td th:text="${e.descripcion}"></td>
+                        <td><span th:replace="~{encargos/listado :: estadoEncargo(${e})}"></span></td>
+                        <td th:replace="~{encargos/listado :: respuestaEncargo(${e})}"></td>
+                        <td>
+                            <a th:if="${e.estado == 'PENDIENTE'}" class="btn btn-primary btn-sm"
+                               th:href="@{/admin/encargos/{id}/responder(id=${e.id})}"
+                               th:text="#{encargos.responder}">Responder</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <a th:href="@{/admin}" class="btn btn-secondary mt-3 mb-4" th:text="#{comun.volverAdmin}">Volver a administración</a>
+    </section>
+
+    <footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>

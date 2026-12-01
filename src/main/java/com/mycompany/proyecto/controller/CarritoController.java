@@ -38,7 +38,7 @@ public class CarritoController {
                           RedirectAttributes redirectAttributes) {
         try {
             carritoService.agregar(principal.getName(), idProducto, cantidad);
-            redirectAttributes.addFlashAttribute("todoOk", "Repuesto agregado al carrito");
+            redirectAttributes.addFlashAttribute("todoOk", "carrito.msg.agregado");
             return "redirect:/carrito";
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
@@ -53,7 +53,7 @@ public class CarritoController {
                                   RedirectAttributes redirectAttributes) {
         try {
             carritoService.cambiarCantidad(principal.getName(), idItem, cantidad);
-            redirectAttributes.addFlashAttribute("todoOk", "Carrito actualizado");
+            redirectAttributes.addFlashAttribute("todoOk", "carrito.msg.actualizado");
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
@@ -66,7 +66,7 @@ public class CarritoController {
                          RedirectAttributes redirectAttributes) {
         try {
             carritoService.quitar(principal.getName(), idItem);
-            redirectAttributes.addFlashAttribute("todoOk", "Repuesto eliminado del carrito");
+            redirectAttributes.addFlashAttribute("todoOk", "carrito.msg.eliminado");
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }

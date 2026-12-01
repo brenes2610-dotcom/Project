@@ -9,7 +9,10 @@ import java.security.Principal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/pedidos")
@@ -28,5 +31,17 @@ public class HistorialdepedidoController {
                 pedidoService.consultarHistorial(principal.getName()));
 
         return "pedidos/historial";
+    }
+
+    @PostMapping("/{id}/cancelar")
+    public String cancelar(@PathVariable Long id, Principal principal,
+                           RedirectAttributes redirect) {
+        try {
+            pedidoService.cancelarDeCliente(id, principal.getName());
+            redirect.addFlashAttribute("todoOk", "historial.msg.cancelado");
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/pedidos/historial";
     }
 }

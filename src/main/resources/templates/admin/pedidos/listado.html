@@ -15,21 +15,21 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
 <section class="container mt-4">
 
-    <h2 class="mb-3">Gestión de pedidos</h2>
+    <h2 class="mb-3" th:text="#{pedidos.titulo}">Gestión de pedidos</h2>
 
-    <p class="text-muted">
-        Consulte los pedidos registrados,
-        aplique filtros y actualice sus estados.
+    <p class="text-muted" th:text="#{pedidos.descripcion}">
+        Consulta los pedidos registrados,
+        aplica filtros y actualiza sus estados.
     </p>
 
     <div class="alert alert-success"
          th:if="${mensaje}"
-         th:text="${mensaje}">
+         th:text="${#messages.msgOrNull(mensaje) ?: mensaje}">
     </div>
 
     <div class="alert alert-danger"
          th:if="${error}"
-         th:text="${error}">
+         th:text="${#messages.msgOrNull(error) ?: error}">
     </div>
 
     <!-- Filtros -->
@@ -38,40 +38,40 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
           class="row g-3 mb-4">
 
         <div class="col-md-3">
-            <label class="form-label">Estado</label>
+            <label class="form-label" th:text="#{form.estado}">Estado</label>
 
             <select name="estado" class="form-select">
-                <option value="">Todos</option>
+                <option value="" th:text="#{comun.todos}">Todos</option>
 
                 <option value="PENDIENTE"
-                        th:selected="${estadoSeleccionado == 'PENDIENTE'}">
+                        th:selected="${estadoSeleccionado == 'PENDIENTE'}" th:text="#{estado.PENDIENTE}">
                     Pendiente
                 </option>
 
                 <option value="EN_PREPARACION"
-                        th:selected="${estadoSeleccionado == 'EN_PREPARACION'}">
+                        th:selected="${estadoSeleccionado == 'EN_PREPARACION'}" th:text="#{estado.EN_PREPARACION}">
                     En preparación
                 </option>
 
                 <option value="ENVIADO"
-                        th:selected="${estadoSeleccionado == 'ENVIADO'}">
+                        th:selected="${estadoSeleccionado == 'ENVIADO'}" th:text="#{estado.ENVIADO}">
                     Enviado
                 </option>
 
                 <option value="ENTREGADO"
-                        th:selected="${estadoSeleccionado == 'ENTREGADO'}">
+                        th:selected="${estadoSeleccionado == 'ENTREGADO'}" th:text="#{estado.ENTREGADO}">
                     Entregado
                 </option>
 
                 <option value="CANCELADO"
-                        th:selected="${estadoSeleccionado == 'CANCELADO'}">
+                        th:selected="${estadoSeleccionado == 'CANCELADO'}" th:text="#{estado.CANCELADO}">
                     Cancelado
                 </option>
             </select>
         </div>
 
         <div class="col-md-3">
-            <label class="form-label">Fecha inicial</label>
+            <label class="form-label" th:text="#{form.fechaInicial}">Fecha inicial</label>
 
             <input type="date"
                    name="fechaInicio"
@@ -80,7 +80,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         </div>
 
         <div class="col-md-3">
-            <label class="form-label">Fecha final</label>
+            <label class="form-label" th:text="#{form.fechaFinal}">Fecha final</label>
 
             <input type="date"
                    name="fechaFin"
@@ -91,12 +91,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <div class="col-md-3 d-flex align-items-end gap-2">
 
             <button type="submit"
-                    class="btn btn-primary">
+                    class="btn btn-primary" th:text="#{comun.filtrar}">
                 Filtrar
             </button>
 
             <a th:href="@{/admin/pedidos}"
-               class="btn btn-secondary">
+               class="btn btn-secondary" th:text="#{comun.limpiar}">
                 Limpiar
             </a>
 
@@ -111,12 +111,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
             <thead>
                 <tr>
-                    <th>Pedido</th>
-                    <th>Cliente</th>
-                    <th>Fecha</th>
-                    <th>Total</th>
-                    <th>Estado actual</th>
-                    <th>Actualizar estado</th>
+                    <th th:text="#{tabla.pedido}">Pedido</th>
+                    <th th:text="#{tabla.cliente}">Cliente</th>
+                    <th th:text="#{tabla.fecha}">Fecha</th>
+                    <th th:text="#{tabla.total}">Total</th>
+                    <th th:text="#{tabla.estadoActual}">Estado actual</th>
+                    <th th:text="#{tabla.actualizarEstado}">Actualizar estado</th>
                 </tr>
             </thead>
 
@@ -128,33 +128,33 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
                     <td th:text="${pedido.usuario.nombre}"></td>
 
-                    <td th:text="${pedido.fecha}"></td>
+                    <td th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}"></td>
 
-                    <td th:text="${'₡' + pedido.total}"></td>
+                    <td th:text="${'₡' + #numbers.formatDecimal(pedido.total, 1, 'COMMA', 2, 'POINT')}"></td>
 
                     <td>
                         <span class="badge bg-warning text-dark"
-                              th:if="${pedido.estado == 'PENDIENTE'}">
+                              th:if="${pedido.estado == 'PENDIENTE'}" th:text="#{estado.PENDIENTE}">
                             Pendiente
                         </span>
 
                         <span class="badge bg-info text-dark"
-                              th:if="${pedido.estado == 'EN_PREPARACION'}">
+                              th:if="${pedido.estado == 'EN_PREPARACION'}" th:text="#{estado.EN_PREPARACION}">
                             En preparación
                         </span>
 
                         <span class="badge bg-primary"
-                              th:if="${pedido.estado == 'ENVIADO'}">
+                              th:if="${pedido.estado == 'ENVIADO'}" th:text="#{estado.ENVIADO}">
                             Enviado
                         </span>
 
                         <span class="badge bg-success"
-                              th:if="${pedido.estado == 'ENTREGADO'}">
+                              th:if="${pedido.estado == 'ENTREGADO'}" th:text="#{estado.ENTREGADO}">
                             Entregado
                         </span>
 
                         <span class="badge bg-danger"
-                              th:if="${pedido.estado == 'CANCELADO'}">
+                              th:if="${pedido.estado == 'CANCELADO'}" th:text="#{estado.CANCELADO}">
                             Cancelado
                         </span>
                     </td>
@@ -162,6 +162,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     <td>
 
                         <form th:action="@{/admin/pedidos/estado/{id}(id=${pedido.id})}"
+                              th:unless="${pedido.estado == 'CANCELADO'}"
                               method="post"
                               class="d-flex gap-2">
 
@@ -170,34 +171,34 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                     required>
 
                                 <option value="PENDIENTE"
-                                        th:selected="${pedido.estado == 'PENDIENTE'}">
+                                        th:selected="${pedido.estado == 'PENDIENTE'}" th:text="#{estado.PENDIENTE}">
                                     Pendiente
                                 </option>
 
                                 <option value="EN_PREPARACION"
-                                        th:selected="${pedido.estado == 'EN_PREPARACION'}">
+                                        th:selected="${pedido.estado == 'EN_PREPARACION'}" th:text="#{estado.EN_PREPARACION}">
                                     En preparación
                                 </option>
 
                                 <option value="ENVIADO"
-                                        th:selected="${pedido.estado == 'ENVIADO'}">
+                                        th:selected="${pedido.estado == 'ENVIADO'}" th:text="#{estado.ENVIADO}">
                                     Enviado
                                 </option>
 
                                 <option value="ENTREGADO"
-                                        th:selected="${pedido.estado == 'ENTREGADO'}">
+                                        th:selected="${pedido.estado == 'ENTREGADO'}" th:text="#{estado.ENTREGADO}">
                                     Entregado
                                 </option>
 
                                 <option value="CANCELADO"
-                                        th:selected="${pedido.estado == 'CANCELADO'}">
+                                        th:selected="${pedido.estado == 'CANCELADO'}" th:text="#{estado.CANCELADO}">
                                     Cancelado
                                 </option>
 
                             </select>
 
                             <button type="submit"
-                                    class="btn btn-primary btn-sm">
+                                    class="btn btn-primary btn-sm" th:text="#{comun.guardar}">
                                 Guardar
                             </button>
 
@@ -214,12 +215,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     </div>
 
     <div class="alert alert-info"
-         th:if="${#lists.isEmpty(pedidos)}">
+         th:if="${#lists.isEmpty(pedidos)}" th:text="#{pedidos.sinResultados}">
         No se encontraron pedidos con los filtros seleccionados.
     </div>
 
     <a th:href="@{/admin}"
-       class="btn btn-secondary mb-4">
+       class="btn btn-secondary mb-4" th:text="#{comun.volverAdmin}">
         Volver a administración
     </a>
 

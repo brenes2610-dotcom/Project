@@ -5,28 +5,28 @@
     <header th:replace="~{general/fragmentos :: header}"></header>
 
     <section class="container mt-5" style="max-width:420px">
-        <h2>Crear cuenta</h2>
-        <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+        <h2 th:text="#{registro.titulo}">Crear cuenta</h2>
+        <div class="alert alert-danger" th:if="${error}" th:text="${#messages.msgOrNull(error) ?: error}"></div>
         <form th:action="@{/registro}" th:object="${usuario}" method="post">
             <div class="mb-3">
-                <label class="form-label">Nombre</label>
+                <label class="form-label" th:text="#{form.nombre}">Nombre</label>
                 <input type="text" th:field="*{nombre}" class="form-control" required>
             </div>
             <div class="mb-3">
-                <label class="form-label">Correo electrónico</label>
+                <label class="form-label" th:text="#{form.correo}">Correo electrónico</label>
                 <input type="email" th:field="*{correo}" class="form-control" required>
             </div>
             <div class="mb-3">
-                <label class="form-label">Teléfono</label>
+                <label class="form-label" th:text="#{form.telefono}">Teléfono</label>
                 <input type="text" th:field="*{telefono}" class="form-control">
             </div>
             <div class="mb-3">
-                <label class="form-label">Contraseña</label>
+                <label class="form-label" th:text="#{form.password}">Contraseña</label>
                 <input type="password" th:field="*{password}" class="form-control" required>
             </div>
-            <button class="btn btn-primary w-100">Registrarme</button>
+            <button class="btn btn-primary w-100" th:text="#{registro.boton}">Registrarme</button>
         </form>
-        <p class="mt-3">¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+        <p class="mt-3"><span th:text="#{registro.conCuenta}">¿Ya tienes cuenta?</span> <a th:href="@{/login}" th:text="#{registro.iniciaSesion}">Inicia sesión</a></p>
     </section>
 
     <footer th:replace="~{general/fragmentos :: footer}"></footer>

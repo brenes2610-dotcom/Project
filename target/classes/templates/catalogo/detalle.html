@@ -6,9 +6,9 @@
     <header th:replace="~{general/fragmentos :: header}"></header>
 
     <section class="container mt-4">
-        <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+        <div class="alert alert-danger" th:if="${error}" th:text="${#messages.msgOrNull(error) ?: error}"></div>
 
-        <a th:href="@{/catalogo}" class="btn btn-link px-0 mb-3">&larr; Volver al catálogo</a>
+        <a th:href="@{/catalogo}" class="btn btn-link px-0 mb-3">&larr; <span th:text="#{detalle.volver}">Volver al catálogo</span></a>
 
         <div class="row g-4">
             <div class="col-md-5">
@@ -24,7 +24,7 @@
 
             <div class="col-md-7">
                 <h2 th:text="${repuesto.nombre}"></h2>
-                <p class="text-muted mb-2">Código: <span th:text="${repuesto.codigo}"></span></p>
+                <p class="text-muted mb-2"><span th:text="#{detalle.codigo}">Código:</span> <span th:text="${repuesto.codigo}"></span></p>
                 <p>
                     <span class="badge text-bg-secondary" th:text="${repuesto.categoria.nombre}"></span>
                     <span class="badge text-bg-dark" th:text="${repuesto.marca.nombre}"></span>
@@ -34,17 +34,17 @@
                    th:text="${'₡' + #numbers.formatDecimal(repuesto.precio, 1, 'COMMA', 2, 'POINT')}"></p>
 
                 <p th:if="${repuesto.stock > 0}">
-                    <span class="badge text-bg-success">Disponible</span>
-                    <span th:text="${repuesto.stock + ' unidades en stock'}"></span>
+                    <span class="badge text-bg-success" th:text="#{comun.disponible}">Disponible</span>
+                    <span th:text="#{detalle.unidades(${repuesto.stock})}"></span>
                 </p>
                 <p th:if="${repuesto.stock == 0}">
-                    <span class="badge text-bg-danger">Agotado</span>
+                    <span class="badge text-bg-danger" th:text="#{comun.agotado}">Agotado</span>
                 </p>
 
-                <h5 class="mt-4">Compatibilidad</h5>
+                <h5 class="mt-4" th:text="#{detalle.compatibilidad}">Compatibilidad</h5>
                 <p th:text="${repuesto.compatibilidad}"></p>
 
-                <h5>Descripción</h5>
+                <h5 th:text="#{detalle.descripcion}">Descripción</h5>
                 <p th:text="${repuesto.descripcion}"></p>
 
                 <div th:if="${repuesto.stock > 0}" sec:authorize="hasRole('CLIENTE')">
@@ -53,14 +53,14 @@
                         <input type="number" name="cantidad" value="1" min="1"
                                th:max="${repuesto.stock}" class="form-control" style="width:100px">
                         <button type="submit" class="btn btn-warning btn-lg">
-                            <i class="fa-solid fa-cart-plus"></i> Agregar al carrito
+                            <i class="fa-solid fa-cart-plus"></i> <span th:text="#{detalle.agregar}">Agregar al carrito</span>
                         </button>
                     </form>
                 </div>
                 <button type="button" class="btn btn-secondary btn-lg" disabled
-                        th:if="${repuesto.stock == 0}">Agotado</button>
+                        th:if="${repuesto.stock == 0}" th:text="#{comun.agotado}">Agotado</button>
                 <a th:href="@{/login}" class="btn btn-outline-primary"
-                   sec:authorize="!isAuthenticated()">Iniciá sesión para comprar</a>
+                   sec:authorize="!isAuthenticated()" th:text="#{detalle.loginParaComprar}">Inicia sesión para comprar</a>
             </div>
         </div>
     </section>

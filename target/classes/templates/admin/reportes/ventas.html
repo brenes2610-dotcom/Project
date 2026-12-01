@@ -15,10 +15,10 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
 <section class="container mt-4">
 
-    <h2 class="mb-3">Reporte de ventas</h2>
+    <h2 class="mb-3" th:text="#{reporte.titulo}">Reporte de ventas</h2>
 
-    <p class="text-muted">
-        Consulte las ventas por período y los
+    <p class="text-muted" th:text="#{reporte.descripcion}">
+        Consulta las ventas por período y los
         repuestos más vendidos.
     </p>
 
@@ -28,7 +28,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
           class="row g-3 mb-4">
 
         <div class="col-md-4">
-            <label class="form-label">Fecha inicial</label>
+            <label class="form-label" th:text="#{form.fechaInicial}">Fecha inicial</label>
 
             <input type="date"
                    name="fechaInicio"
@@ -37,7 +37,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         </div>
 
         <div class="col-md-4">
-            <label class="form-label">Fecha final</label>
+            <label class="form-label" th:text="#{form.fechaFinal}">Fecha final</label>
 
             <input type="date"
                    name="fechaFin"
@@ -48,12 +48,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <div class="col-md-4 d-flex align-items-end gap-2">
 
             <button type="submit"
-                    class="btn btn-primary">
+                    class="btn btn-primary" th:text="#{comun.filtrar}">
                 Filtrar
             </button>
 
             <a th:href="@{/admin/reportes/ventas}"
-               class="btn btn-secondary">
+               class="btn btn-secondary" th:text="#{comun.limpiar}">
                 Limpiar
             </a>
 
@@ -65,14 +65,14 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     <div class="card mb-4">
         <div class="card-body">
 
-            <h5 class="card-title">Total de ventas</h5>
+            <h5 class="card-title" th:text="#{reporte.totalVentas}">Total de ventas</h5>
 
             <h3 class="text-success"
-                th:text="${'₡' + totalVentas}">
+                th:text="${'₡' + #numbers.formatDecimal(totalVentas, 1, 'COMMA', 2, 'POINT')}">
                 ₡0
             </h3>
 
-            <p class="text-muted mb-0">
+            <p class="text-muted mb-0" th:text="#{reporte.totalDescripcion}">
                 Total de pedidos no cancelados
                 dentro del período seleccionado.
             </p>
@@ -81,7 +81,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     </div>
 
     <!-- Repuestos más vendidos -->
-    <h4 class="mb-3">Repuestos más vendidos</h4>
+    <h4 class="mb-3" th:text="#{reporte.masVendidos}">Repuestos más vendidos</h4>
 
     <div class="table-responsive">
 
@@ -89,8 +89,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
             <thead>
                 <tr>
-                    <th>Repuesto</th>
-                    <th>Unidades vendidas</th>
+                    <th th:text="#{tabla.repuesto}">Repuesto</th>
+                    <th th:text="#{tabla.unidadesVendidas}">Unidades vendidas</th>
                 </tr>
             </thead>
 
@@ -106,12 +106,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     </div>
 
     <div class="alert alert-info"
-         th:if="${#maps.isEmpty(repuestosMasVendidos)}">
+         th:if="${#maps.isEmpty(repuestosMasVendidos)}" th:text="#{reporte.sinVentas}">
         No hay ventas registradas en el período seleccionado.
     </div>
 
     <!-- Pedidos del período -->
-    <h4 class="mt-4 mb-3">Pedidos del período</h4>
+    <h4 class="mt-4 mb-3" th:text="#{reporte.pedidosPeriodo}">Pedidos del período</h4>
 
     <div class="table-responsive">
 
@@ -119,10 +119,10 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
             <thead>
                 <tr>
-                    <th>Pedido</th>
-                    <th>Fecha</th>
-                    <th>Estado</th>
-                    <th>Total</th>
+                    <th th:text="#{tabla.pedido}">Pedido</th>
+                    <th th:text="#{tabla.fecha}">Fecha</th>
+                    <th th:text="#{tabla.estado}">Estado</th>
+                    <th th:text="#{tabla.total}">Total</th>
                 </tr>
             </thead>
 
@@ -131,9 +131,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     th:if="${pedido.estado != 'CANCELADO'}">
 
                     <td th:text="${'#' + pedido.id}"></td>
-                    <td th:text="${pedido.fecha}"></td>
-                    <td th:text="${pedido.estado}"></td>
-                    <td th:text="${'₡' + pedido.total}"></td>
+                    <td th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="#{${'estado.' + pedido.estado}}"></td>
+                    <td th:text="${'₡' + #numbers.formatDecimal(pedido.total, 1, 'COMMA', 2, 'POINT')}"></td>
 
                 </tr>
             </tbody>
@@ -143,7 +143,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     </div>
 
     <a th:href="@{/admin}"
-       class="btn btn-secondary mb-4">
+       class="btn btn-secondary mb-4" th:text="#{comun.volverAdmin}">
         Volver a administración
     </a>
 

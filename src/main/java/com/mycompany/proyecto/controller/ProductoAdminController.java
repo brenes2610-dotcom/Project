@@ -10,6 +10,7 @@ import com.mycompany.proyecto.domain.Marca;
 import com.mycompany.proyecto.service.ProductoService;
 import com.mycompany.proyecto.service.CategoriaService;
 import com.mycompany.proyecto.service.MarcaService;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -78,7 +79,7 @@ public ProductoAdminController(
         
         if (producto.isEmpty()) {
             redirect.addFlashAttribute("error",
-                    "El repuesto no existe");
+                    "error.repuestoNoExiste");
             return "redirect:/admin/productos";
         }
 
@@ -108,7 +109,7 @@ public ProductoAdminController(
             Producto existente = productoService
                     .buscarPorId(producto.getId())
                     .orElseThrow(() -> new IllegalArgumentException(
-                            "El repuesto no existe"));
+                            "error.repuestoNoExiste"));
 
             existente.setCodigo(producto.getCodigo());
             existente.setNombre(producto.getNombre());
@@ -133,13 +134,17 @@ if (producto.getImagenUrl() != null
         }
 
         redirect.addFlashAttribute("mensaje",
-                "Repuesto guardado correctamente");
+                "productos.msg.guardado");
 
+    } catch (IllegalArgumentException | IllegalStateException e) {
+        redirect.addFlashAttribute("error", e.getMessage());
+    } catch (DataIntegrityViolationException e) {
+        redirect.addFlashAttribute("error", "error.codigoDuplicado");
     }catch (Exception e) {
     e.printStackTrace();
 
     redirect.addFlashAttribute("error",
-            "No fue posible guardar el repuesto");
+            "productos.error.guardar");
 }
 
     return "redirect:/admin/productos";
@@ -154,11 +159,11 @@ if (producto.getImagenUrl() != null
             productoService.desactivar(id);
 
             redirect.addFlashAttribute("mensaje",
-                    "Repuesto desactivado correctamente");
+                    "productos.msg.desactivado");
 
         } catch (Exception e) {
             redirect.addFlashAttribute("error",
-                    "No fue posible desactivar el repuesto");
+                    "productos.error.desactivar");
         }
 
         return "redirect:/admin/productos";
@@ -172,11 +177,11 @@ public String activar(@PathVariable Long id,
         productoService.activar(id);
 
         redirect.addFlashAttribute("mensaje",
-                "Repuesto activado correctamente");
+                "productos.msg.activado");
 
     } catch (Exception e) {
         redirect.addFlashAttribute("error",
-                "No fue posible activar el repuesto");
+                "productos.error.activar");
     }
 
     return "redirect:/admin/productos";

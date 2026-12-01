@@ -15,15 +15,18 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
     <section class="container mt-4">
 
-        <h2 class="mb-3">Historial de pedidos</h2>
+        <h2 class="mb-3" th:text="#{historial.titulo}">Historial de pedidos</h2>
 
-        <p class="text-muted">
+        <p class="text-muted" th:text="#{historial.descripcion}">
             Consulta tus compras anteriores y el estado actual
             de cada pedido.
         </p>
 
+        <div class="alert alert-success" th:if="${todoOk}" th:text="${#messages.msgOrNull(todoOk) ?: todoOk}"></div>
+        <div class="alert alert-danger" th:if="${error}" th:text="${#messages.msgOrNull(error) ?: error}"></div>
+
         <div class="alert alert-info"
-             th:if="${#lists.isEmpty(pedidos)}">
+             th:if="${#lists.isEmpty(pedidos)}" th:text="#{historial.vacio}">
             Todavía no tienes pedidos registrados.
         </div>
 
@@ -34,12 +37,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
                 <thead>
                     <tr>
-                        <th>Pedido</th>
-                        <th>Fecha</th>
-                        <th>Productos</th>
-                        <th>Total</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
+                        <th th:text="#{tabla.pedido}">Pedido</th>
+                        <th th:text="#{tabla.fecha}">Fecha</th>
+                        <th th:text="#{tabla.productos}">Productos</th>
+                        <th th:text="#{tabla.total}">Total</th>
+                        <th th:text="#{tabla.estado}">Estado</th>
+                        <th th:text="#{tabla.acciones}">Acciones</th>
                     </tr>
                 </thead>
 
@@ -72,17 +75,17 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
                         <td>
                             <span class="badge text-bg-warning"
-                                  th:if="${pedido.estado == 'PENDIENTE'}">
+                                  th:if="${pedido.estado == 'PENDIENTE'}" th:text="#{estado.PENDIENTE}">
                                 Pendiente
                             </span>
 
                             <span class="badge text-bg-primary"
-                                  th:if="${pedido.estado == 'ENVIADO'}">
+                                  th:if="${pedido.estado == 'ENVIADO'}" th:text="#{estado.ENVIADO}">
                                 Enviado
                             </span>
 
                             <span class="badge text-bg-success"
-                                  th:if="${pedido.estado == 'ENTREGADO'}">
+                                  th:if="${pedido.estado == 'ENTREGADO'}" th:text="#{estado.ENTREGADO}">
                                 Entregado
                             </span>
 
@@ -90,16 +93,28 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                   th:unless="${pedido.estado == 'PENDIENTE'
                                   or pedido.estado == 'ENVIADO'
                                   or pedido.estado == 'ENTREGADO'}"
-                                  th:text="${pedido.estado}">
+                                  th:text="#{${'estado.' + pedido.estado}}">
                             </span>
                         </td>
 
                         <td>
                             <a class="btn btn-primary btn-sm"
                                th:href="@{/compra/resumen/{id}
-                               (id=${pedido.id})}">
+                               (id=${pedido.id})}" th:text="#{comun.verDetalle}">
                                 Ver detalle
                             </a>
+                            <a class="btn btn-outline-secondary btn-sm"
+                               th:href="@{/pedidos/{id}/comprobante(id=${pedido.id})}"
+                               th:title="#{comprobante.descargar}">
+                                <i class="fa-solid fa-file-pdf"></i> PDF
+                            </a>
+                            <button type="button" class="btn btn-outline-danger btn-sm"
+                                    th:if="${pedido.estado == 'PENDIENTE'}"
+                                    data-bs-toggle="modal"
+                                    th:data-bs-target="|#cancelar${pedido.id}|"
+                                    th:text="#{historial.cancelar}">
+                                Cancelar
+                            </button>
                         </td>
 
                     </tr>
@@ -110,8 +125,34 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
         </div>
 
+        <!-- HU16: confirmación antes de cancelar un pedido pendiente -->
+        <div th:each="pedido : ${pedidos}" th:if="${pedido.estado == 'PENDIENTE'}"
+             class="modal fade" th:id="|cancelar${pedido.id}|" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"
+                            th:text="#{historial.confirmarTitulo(${pedido.id})}">Cancelar pedido</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                th:aria-label="#{comun.cerrar}"></button>
+                    </div>
+                    <div class="modal-body" th:text="#{historial.confirmarTexto}">
+                        El pedido pasará a cancelado y los repuestos volverán al inventario.
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                                th:text="#{historial.noCancelar}">No, volver</button>
+                        <form th:action="@{/pedidos/{id}/cancelar(id=${pedido.id})}" method="post">
+                            <button type="submit" class="btn btn-danger"
+                                    th:text="#{historial.siCancelar}">Sí, cancelar pedido</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <a th:href="@{/catalogo}"
-           class="btn btn-primary mt-3">
+           class="btn btn-primary mt-3" th:text="#{comun.seguirComprando}">
             Seguir comprando
         </a>
 

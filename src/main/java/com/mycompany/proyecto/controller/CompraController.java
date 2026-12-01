@@ -39,7 +39,7 @@ public class CompraController {
                              RedirectAttributes redirectAttributes) {
         Carrito carrito = carritoService.obtenerCarrito(principal.getName());
         if (carrito.getItems().isEmpty()) {
-            redirectAttributes.addFlashAttribute("error", "Tu carrito está vacío");
+            redirectAttributes.addFlashAttribute("error", "error.carritoVacio");
             return "redirect:/carrito";
         }
         model.addAttribute("carrito", carrito);
@@ -55,7 +55,7 @@ public class CompraController {
         try {
             Pedido pedido = pedidoService.confirmarPedido(
                     principal.getName(), direccionEntrega, metodoPago);
-            redirectAttributes.addFlashAttribute("todoOk", "¡Tu pedido fue registrado con éxito!");
+            redirectAttributes.addFlashAttribute("todoOk", "compra.exito");
             return "redirect:/compra/resumen/" + pedido.getId();
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
@@ -68,7 +68,7 @@ public class CompraController {
                           RedirectAttributes redirectAttributes) {
         Optional<Pedido> pedido = pedidoService.buscarDeUsuario(id, principal.getName());
         if (pedido.isEmpty()) {
-            redirectAttributes.addFlashAttribute("error", "El pedido no existe");
+            redirectAttributes.addFlashAttribute("error", "error.pedidoNoExiste");
             return "redirect:/carrito";
         }
         model.addAttribute("pedido", pedido.get());
