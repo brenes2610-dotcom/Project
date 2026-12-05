@@ -149,6 +149,47 @@
                                    th:placeholder="#{formulario.placeholderCompatibilidad}">
                         </div>
 
+                        <!-- HU12: datos con los que el cliente filtra por modelo y año -->
+                        <div class="col-md-6">
+                            <label class="form-label" th:text="#{form.modeloVehiculo}">
+                                Modelo del vehículo
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{modelo}"
+                                   maxlength="60"
+                                   th:placeholder="#{formulario.placeholderModelo}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" th:text="#{form.anioDesde}">
+                                Desde el año
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   th:field="*{anioDesde}"
+                                   min="1950"
+                                   th:max="${#temporals.year(#temporals.createNow()) + 1}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label" th:text="#{form.anioHasta}">
+                                Hasta el año
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   th:field="*{anioHasta}"
+                                   min="1950"
+                                   th:max="${#temporals.year(#temporals.createNow()) + 1}">
+                        </div>
+
+                        <div class="col-12 form-text mt-1" th:text="#{formulario.ayudaModelo}">
+                            Deja el modelo o los años en blanco si el repuesto sirve para cualquiera.
+                        </div>
+
                         <div class="col-12">
                             <label class="form-label" th:text="#{form.imagenUrl}">
                                 URL de la imagen

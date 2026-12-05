@@ -10,6 +10,7 @@ package com.mycompany.proyecto.controller;
  */
 
 import com.mycompany.proyecto.service.PedidoService;
+import java.security.Principal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import org.springframework.stereotype.Controller;
@@ -64,10 +65,11 @@ public class PedidoAdminController {
 public String cambiarEstado(
         @PathVariable Long id,
         @RequestParam String estado,
+        Principal principal,
         RedirectAttributes redirect) {
 
     try {
-        pedidoService.cambiarEstado(id, estado);
+        pedidoService.cambiarEstado(id, estado, principal.getName());
 
         redirect.addFlashAttribute("mensaje",
                 "pedidos.msg.estadoActualizado");

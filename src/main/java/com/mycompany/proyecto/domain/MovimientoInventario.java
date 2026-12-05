@@ -44,4 +44,8 @@ public class MovimientoInventario {
 
     @Column(nullable = false)
     private LocalDateTime fecha;
+
+    // HU20: factura del proveedor, motivo del ajuste o "Pedido #N" en ventas y devoluciones
+    @Column(length = 100)
+    private String referencia;
 }

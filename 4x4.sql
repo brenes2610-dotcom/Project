@@ -40,6 +40,10 @@ CREATE TABLE producto (
     stock          INT NOT NULL DEFAULT 0,
     imagen_url     VARCHAR(255),
     compatibilidad VARCHAR(255),
+    -- HU12: modelo y rango de años; NULL = sirve para cualquiera
+    modelo         VARCHAR(60),
+    anio_desde     INT,
+    anio_hasta     INT,
     activo         BOOLEAN NOT NULL DEFAULT TRUE,
     categoria_id   BIGINT NOT NULL,
     marca_id       BIGINT NOT NULL,
@@ -95,6 +99,8 @@ CREATE TABLE movimiento_inventario (
     stock_anterior  INT NOT NULL,
     stock_nuevo     INT NOT NULL,
     fecha           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- HU20: factura, motivo del ajuste o "Pedido #N" en ventas y devoluciones
+    referencia      VARCHAR(100),
     FOREIGN KEY (producto_id) REFERENCES producto(id),
     FOREIGN KEY (usuario_id) REFERENCES usuario(id)
 );
@@ -113,6 +119,18 @@ CREATE TABLE encargo (
     nota             VARCHAR(255),
     fecha            DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     fecha_respuesta  DATETIME,
+    FOREIGN KEY (usuario_id) REFERENCES usuario(id),
+    FOREIGN KEY (marca_id) REFERENCES marca(id)
+);
+
+-- HU14: vehículos de "Mi garaje" de cada cliente
+CREATE TABLE vehiculo (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id  BIGINT NOT NULL,
+    marca_id    BIGINT NOT NULL,
+    modelo      VARCHAR(60) NOT NULL,
+    anio        INT NOT NULL,
+    alias       VARCHAR(60),
     FOREIGN KEY (usuario_id) REFERENCES usuario(id),
     FOREIGN KEY (marca_id) REFERENCES marca(id)
 );
@@ -140,8 +158,13 @@ INSERT INTO marca (nombre) VALUES
   ('Toyota'), ('Jeep'), ('Nissan'), ('Mitsubishi'), ('Universal');
 
 INSERT INTO producto
-  (codigo, nombre, descripcion, precio, stock, imagen_url, compatibilidad, categoria_id, marca_id)
+  (codigo, nombre, descripcion, precio, stock, imagen_url, compatibilidad, modelo, anio_desde, anio_hasta, categoria_id, marca_id)
 VALUES
-  ('LED-001', 'Barra LED 22"', 'Barra de luz LED doble hilera', 45000.00, 15, 'https://via.placeholder.com/300', 'Universal', 1, 5),
-  ('WIN-001', 'Winch 9500 lb', 'Winch eléctrico con control remoto', 185000.00, 5, 'https://via.placeholder.com/300', 'Toyota Hilux 2005-2020', 2, 1),
-  ('SUS-001', 'Kit de suspensión 2"', 'Lift kit con amortiguadores', 220000.00, 0, 'https://via.placeholder.com/300', 'Jeep Wrangler JK 2007-2018', 3, 2);
+  ('LED-001', 'Barra LED 22"', 'Barra de luz LED doble hilera', 45000.00, 15, 'https://via.placeholder.com/300', 'Universal', NULL, NULL, NULL, 1, 5),
+  ('WIN-001', 'Winch 9500 lb', 'Winch eléctrico con control remoto', 185000.00, 5, 'https://via.placeholder.com/300', 'Toyota Hilux 2005-2020', 'Hilux', 2005, 2020, 2, 1),
+  ('SUS-001', 'Kit de suspensión 2"', 'Lift kit con amortiguadores', 220000.00, 0, 'https://via.placeholder.com/300', 'Jeep Wrangler JK 2007-2018', 'Wrangler', 2007, 2018, 3, 2);
+
+-- HU14: un vehículo en el garaje del cliente de prueba
+INSERT INTO vehiculo (usuario_id, marca_id, modelo, anio, alias) VALUES
+  ((SELECT id FROM usuario WHERE correo = 'cliente@offroad4x4.com'),
+   (SELECT id FROM marca WHERE nombre = 'Toyota'), 'Hilux', 2015, 'Hilux del trabajo');

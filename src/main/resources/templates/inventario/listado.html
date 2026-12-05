@@ -106,7 +106,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
             <div class="row g-3">
 
-                <div class="col-md-4">
+                <div class="col-md-5">
                     <label class="form-label" th:text="#{form.repuesto}">Repuesto</label>
 
                     <select name="productoId"
@@ -123,7 +123,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     </select>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-md-4">
                     <label class="form-label" th:text="#{form.tipoMovimiento}">Tipo de movimiento</label>
 
                     <select name="tipo"
@@ -152,7 +152,19 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     </div>
                 </div>
 
-                <div class="col-md-2 d-flex align-items-end">
+                <!-- HU20: referencia del movimiento -->
+                <div class="col-md-9">
+                    <label class="form-label" th:text="#{form.referencia}">Referencia</label>
+
+                    <input type="text"
+                           name="referencia"
+                           class="form-control"
+                           maxlength="100"
+                           required
+                           th:placeholder="#{inventario.referenciaPlaceholder}">
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
                     <button type="submit"
                             class="btn btn-primary w-100" th:text="#{inventario.registrar}">
                         Registrar

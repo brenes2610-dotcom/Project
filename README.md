@@ -11,6 +11,7 @@ Proyecto final del curso SC-403 Desarrollo de Aplicaciones Web y Patrones, Unive
 | brenes2610-dotcom | Base del proyecto, seguridad, catálogo, carrito y compra (HU01–HU05) |
 | jurgen5715 | Historial de pedidos, gestión de repuestos y pedidos, inventario y reporte de ventas (HU06–HU10) |
 | lpowan | Revisión de código, correcciones y documentación |
+| HanV34 | Búsqueda, filtro por vehículo, Mi garaje, correo de confirmación e historial de movimientos (HU11, HU12, HU14, HU15, HU20) |
 
 ## Tecnologías
 
@@ -21,6 +22,7 @@ Proyecto final del curso SC-403 Desarrollo de Aplicaciones Web y Patrones, Unive
 - Lombok
 - Internacionalización con `messages.properties` y `messages_en.properties`
 - OpenPDF 3.0.7 para el comprobante del pedido en PDF (funcionalidad investigada)
+- Spring Mail (`spring-boot-starter-mail`) para el correo de confirmación del pedido
 
 ## Requisitos
 
@@ -41,13 +43,29 @@ Proyecto final del curso SC-403 Desarrollo de Aplicaciones Web y Patrones, Unive
    - Windows, permanente: `setx DB_PASSWORD "tu_contraseña"`. Después hay que cerrar y volver a abrir NetBeans o la terminal, porque solo leen la variable al iniciar.
    - No la configuren en *Properties > Actions* de NetBeans: eso la guarda en `nbactions.xml`, que se sube al repositorio.
 
-3. Ejecutar:
+   **Si ya tenían la base creada de una versión anterior**, hay que borrarla y volver a crearla, porque la entrega final agregó columnas y una tabla nueva (HU12, HU14 y HU20). Bajar el código nuevo no actualiza la base de cada uno. Desde MySQL Workbench o la consola de MySQL:
+
+   ```
+   DROP DATABASE repuestos4x4;
+   ```
+
+   y después se corre otra vez `4x4.sql` como arriba. Se pierden los pedidos y usuarios de prueba creados a mano; los usuarios de la tabla de abajo vuelven a quedar.
+
+   Como `ddl-auto=validate`, si falta este paso la aplicación no arranca y dice qué columna o tabla no encuentra.
+
+3. (Opcional) Configurar el correo de confirmación (HU15) con variables de entorno, igual que `DB_PASSWORD`. Sin ellas todo funciona, solo que no se envía el correo y el resumen de la compra lo avisa.
+   - `MAIL_USERNAME`: la cuenta de Gmail que envía, por ejemplo `offroad4x4.pruebas@gmail.com`.
+   - `MAIL_PASSWORD`: una **contraseña de aplicación** de esa cuenta, no la contraseña normal. Se crea en la cuenta de Google, en *Seguridad > Verificación en dos pasos > Contraseñas de aplicaciones* (hay que tener activa la verificación en dos pasos).
+   - Para otro proveedor también se pueden cambiar `MAIL_HOST` (por defecto `smtp.gmail.com`) y `MAIL_PORT` (por defecto `587`).
+   - PowerShell: `$env:MAIL_USERNAME="cuenta@gmail.com"` y `$env:MAIL_PASSWORD="xxxx xxxx xxxx xxxx"`, o con `setx` para dejarlas permanentes.
+
+4. Ejecutar:
 
    ```
    mvn spring-boot:run
    ```
 
-4. Abrir http://localhost:8080
+5. Abrir http://localhost:8080
 
 ## Usuarios de prueba
 
@@ -63,20 +81,21 @@ El script `4x4.sql` crea un usuario por rol. Los clientes nuevos también se pue
 
 | Módulo | Ruta | Rol |
 |---|---|---|
-| Catálogo con filtros y detalle del repuesto | `/catalogo` | Público |
+| Catálogo con búsqueda, filtros (categoría, marca, modelo, año y precio) y detalle | `/catalogo` | Público |
 | Registro e inicio de sesión | `/registro`, `/login` | Público |
 | Carrito de compras | `/carrito` | CLIENTE |
 | Confirmación de compra y resumen del pedido | `/compra/confirmar` | CLIENTE |
 | Historial de pedidos y cancelación de pedidos pendientes | `/pedidos/historial` | CLIENTE |
 | Comprobante del pedido en PDF | `/pedidos/{id}/comprobante` | CLIENTE (solo sus pedidos) |
 | Encargos de repuestos que no están en el catálogo | `/encargos` | CLIENTE |
+| Mi garaje: vehículos del cliente y sus repuestos compatibles | `/garaje` | CLIENTE |
 | Panel de administración | `/admin` | ADMIN |
 | Gestión de repuestos (crear, editar, activar y desactivar) | `/admin/productos` | ADMIN |
 | Gestión de pedidos (filtros y cambio de estado) | `/admin/pedidos` | ADMIN |
 | Reporte de ventas y repuestos más vendidos | `/admin/reportes/ventas` | ADMIN |
 | Gestión de categorías (crear, editar, activar y desactivar) | `/admin/categorias` | ADMIN |
 | Respuesta a encargos (cotizar o marcar como no disponible) | `/admin/encargos` | ADMIN |
-| Control de inventario e historial de movimientos | `/inventario` | ADMIN, ENCARGADO |
+| Control de inventario e historial de movimientos con filtros | `/inventario`, `/inventario/historial` | ADMIN, ENCARGADO |
 
 El menú solo muestra las opciones del rol que inició sesión. Spring Security bloquea las rutas de otros roles con un error 403.
 
@@ -96,9 +115,9 @@ src/main/resources/messages*.properties   Textos de la interfaz en español e in
 
 ## Base de datos
 
-Son 11 tablas: `rol`, `usuario`, `categoria`, `marca`, `producto`, `carrito`, `carrito_item`, `pedido`, `detalle_pedido`, `movimiento_inventario` y `encargo`.
+Son 12 tablas: `rol`, `usuario`, `categoria`, `marca`, `producto`, `carrito`, `carrito_item`, `pedido`, `detalle_pedido`, `movimiento_inventario`, `encargo` y `vehiculo`.
 
-Las transacciones del negocio quedan en `pedido` y `detalle_pedido` (cada compra), en `movimiento_inventario` (cada entrada o ajuste de stock, con el stock anterior, el nuevo y el responsable) y en `encargo` (cada solicitud de repuesto con su cotización y la decisión del cliente). Al confirmar una compra, el stock se descuenta en la base de datos solo si todavía alcanza. Así, si dos clientes compran el mismo repuesto al mismo tiempo, no se vende más de lo que hay. Si se cancela un pedido, lo haga el administrador o el cliente mientras está pendiente, las unidades vuelven al inventario, y un pedido cancelado ya no se puede cambiar de estado.
+Las transacciones del negocio quedan en `pedido` y `detalle_pedido` (cada compra), en `movimiento_inventario` (cada cambio de stock: entradas, ajustes, ventas y devoluciones, con el stock anterior, el nuevo, el responsable y una referencia) y en `encargo` (cada solicitud de repuesto con su cotización y la decisión del cliente). Al confirmar una compra, el stock se descuenta en la base de datos solo si todavía alcanza. Así, si dos clientes compran el mismo repuesto al mismo tiempo, no se vende más de lo que hay. Si se cancela un pedido, lo haga el administrador o el cliente mientras está pendiente, las unidades vuelven al inventario, y un pedido cancelado ya no se puede cambiar de estado.
 
 ## Internacionalización
 
@@ -131,7 +150,7 @@ Están implementadas las historias HU01 a HU10. Cada una funciona de punta a pun
 
 ### Entrega final
 
-La entrega final abarca las historias HU11 a HU21. Van 6 de 11:
+La entrega final abarca las historias HU11 a HU21. Van 11 de 11:
 
 - [x] HU13 Cambio de idioma entre español e inglés
 - [x] HU16 Cancelación de un pedido pendiente por parte del cliente, con confirmación y devolución del stock
@@ -139,12 +158,20 @@ La entrega final abarca las historias HU11 a HU21. Van 6 de 11:
 - [x] HU18 Respuesta a encargos con precio y tiempo de entrega, o como no disponible
 - [x] HU19 Comprobante del pedido en PDF (funcionalidad investigada)
 - [x] HU21 Gestión de categorías
-- [ ] HU11 Búsqueda por nombre o código
-- [ ] HU12 Filtro por modelo y año del vehículo
-- [ ] HU14 Mi garaje
-- [ ] HU15 Correo de confirmación del pedido
-- [ ] HU20 Historial de movimientos con filtros y referencia
+- [x] HU11 Búsqueda por nombre o código
+- [x] HU12 Filtro por modelo y año del vehículo
+- [x] HU14 Mi garaje
+- [x] HU15 Correo de confirmación del pedido
+- [x] HU20 Historial de movimientos con filtros y referencia
 - [ ] Artículo científico en formato IEEE
+
+Cómo funcionan HU11 a HU20:
+
+- **HU11:** el buscador del menú y el campo *Buscar* del catálogo encuentran repuestos por parte del nombre o del código, sin importar mayúsculas. Se combina con los demás filtros.
+- **HU12:** cada repuesto tiene modelo y años *desde* y *hasta* (se llenan en el formulario del administrador). Si el modelo o un año quedan en blanco, el repuesto sirve para cualquiera. Un repuesto sin modelo aparece al filtrar por modelo solo si también se eligió su marca.
+- **HU14:** en *Mi garaje* el cliente guarda hasta 10 vehículos (marca, modelo, año y un nombre opcional). Cada uno tiene un botón que abre el catálogo filtrado por ese vehículo y otro que abre el formulario de encargo ya lleno.
+- **HU15:** al confirmar la compra se envía un correo en el idioma del cliente con el detalle del pedido y el comprobante PDF adjunto. La plantilla está en `templates/correo/confirmacion.html` y la lógica en `CorreoService`. Si el correo falla, el pedido igual queda registrado y el resumen lo avisa.
+- **HU20:** cada movimiento guarda una referencia. En entradas y ajustes la escribe bodega (factura del proveedor o motivo) y es obligatoria. Las ventas y devoluciones ahora también quedan en el historial, con la referencia `Pedido #N`, y si el administrador cambia el stock desde el formulario del repuesto queda un ajuste. El historial se filtra por repuesto, tipo, rango de fechas y referencia.
 
 Además, cancelar un pedido devuelve el stock, las fechas y los montos tienen el mismo formato en todas las vistas, y los errores dicen la causa (por ejemplo, un código de repuesto repetido).
 
