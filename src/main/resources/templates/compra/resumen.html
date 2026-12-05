@@ -6,6 +6,12 @@
 
     <section class="container mt-4">
         <div class="alert alert-success" th:if="${todoOk}" th:text="${#messages.msgOrNull(todoOk) ?: todoOk}"></div>
+        <!-- HU15: aviso del correo; solo aparece justo después de comprar -->
+        <div class="alert alert-info" th:if="${correoEnviado == true}">
+            <i class="fa-solid fa-envelope"></i>
+            <span th:text="#{compra.correoEnviado(${pedido.usuario.correo})}"></span>
+        </div>
+        <div class="alert alert-warning" th:if="${correoEnviado == false}" th:text="#{compra.correoNoEnviado}"></div>
 
         <h2><span th:text="#{resumen.pedido}">Pedido</span> #<span th:text="${pedido.id}"></span></h2>
         <p class="text-muted">

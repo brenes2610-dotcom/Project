@@ -43,6 +43,17 @@
 
                 <h5 class="mt-4" th:text="#{detalle.compatibilidad}">Compatibilidad</h5>
                 <p th:text="${repuesto.compatibilidad}"></p>
+                <!-- HU12: modelo y años con los que se filtra el catálogo -->
+                <ul class="list-unstyled small text-muted"
+                    th:if="${repuesto.modelo != null or repuesto.anioDesde != null or repuesto.anioHasta != null}">
+                    <li th:if="${repuesto.modelo != null}">
+                        <span th:text="#{detalle.modelo}">Modelo:</span> <span th:text="${repuesto.modelo}"></span>
+                    </li>
+                    <li th:if="${repuesto.anioDesde != null or repuesto.anioHasta != null}">
+                        <span th:text="#{detalle.anios}">Años:</span>
+                        <span th:text="${(repuesto.anioDesde ?: '…') + ' – ' + (repuesto.anioHasta ?: '…')}"></span>
+                    </li>
+                </ul>
 
                 <h5 th:text="#{detalle.descripcion}">Descripción</h5>
                 <p th:text="${repuesto.descripcion}"></p>

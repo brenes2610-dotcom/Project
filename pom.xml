@@ -92,6 +92,11 @@
             <groupId>org.thymeleaf.extras</groupId>
             <artifactId>thymeleaf-extras-springsecurity6</artifactId>
         </dependency>
+        <!-- HU15: correo de confirmación del pedido -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
         <!-- Funcionalidad investigada: comprobante del pedido en PDF -->
         <dependency>
             <groupId>com.github.librepdf</groupId>

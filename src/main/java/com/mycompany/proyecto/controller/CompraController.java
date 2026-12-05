@@ -6,8 +6,10 @@ package com.mycompany.proyecto.controller;
 import com.mycompany.proyecto.domain.Carrito;
 import com.mycompany.proyecto.domain.Pedido;
 import com.mycompany.proyecto.service.CarritoService;
+import com.mycompany.proyecto.service.CorreoService;
 import com.mycompany.proyecto.service.PedidoService;
 import java.security.Principal;
+import java.util.Locale;
 import java.util.Optional;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -28,10 +30,13 @@ public class CompraController {
     
     private final PedidoService pedidoService;
     private final CarritoService carritoService;
+    private final CorreoService correoService;
 
-    public CompraController(PedidoService pedidoService, CarritoService carritoService) {
+    public CompraController(PedidoService pedidoService, CarritoService carritoService,
+                            CorreoService correoService) {
         this.pedidoService = pedidoService;
         this.carritoService = carritoService;
+        this.correoService = correoService;
     }
 
     @GetMapping("/confirmar")
@@ -51,16 +56,21 @@ public class CompraController {
     public String confirmar(@RequestParam String direccionEntrega,
                             @RequestParam String metodoPago,
                             Principal principal,
+                            Locale locale,
                             RedirectAttributes redirectAttributes) {
+        Pedido pedido;
         try {
-            Pedido pedido = pedidoService.confirmarPedido(
+            pedido = pedidoService.confirmarPedido(
                     principal.getName(), direccionEntrega, metodoPago);
-            redirectAttributes.addFlashAttribute("todoOk", "compra.exito");
-            return "redirect:/compra/resumen/" + pedido.getId();
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
             return "redirect:/compra/confirmar";
         }
+        // HU15: el correo sale después de guardar el pedido; si falla, la compra igual queda hecha
+        boolean correoEnviado = correoService.enviarConfirmacionPedido(pedido, locale);
+        redirectAttributes.addFlashAttribute("todoOk", "compra.exito");
+        redirectAttributes.addFlashAttribute("correoEnviado", correoEnviado);
+        return "redirect:/compra/resumen/" + pedido.getId();
     }
 
     @GetMapping("/resumen/{id}")

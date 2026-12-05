@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- HU15: cuerpo del correo de confirmación. Lo usa CorreoService, no es una página del sitio.
+     Los estilos van en línea porque los programas de correo ignoran las hojas de estilo externas. -->
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{correo.asunto(${pedido.id})}">Confirmación de tu pedido</title>
+</head>
+<body style="margin:0;padding:0;background:#f2f2f2;font-family:Arial,Helvetica,sans-serif;color:#222;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f2;padding:24px 0;">
+    <tr>
+        <td align="center">
+            <table role="presentation" width="600" cellpadding="0" cellspacing="0"
+                   style="background:#ffffff;border-radius:6px;overflow:hidden;">
+                <tr>
+                    <td style="background:#212529;color:#ffffff;padding:18px 24px;font-size:20px;font-weight:bold;">
+                        Off Road Parts 4x4
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:24px;">
+                        <p style="font-size:16px;margin:0 0 12px;"
+                           th:text="#{correo.saludo(${pedido.usuario.nombre})}">Hola,</p>
+                        <p style="margin:0 0 16px;" th:text="#{correo.intro(${pedido.id})}">
+                            Recibimos tu pedido.
+                        </p>
+
+                        <p style="margin:0 0 4px;">
+                            <strong th:text="#{resumen.fecha}">Fecha:</strong>
+                            <span th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}"></span>
+                        </p>
+                        <p style="margin:0 0 4px;">
+                            <strong th:text="#{resumen.direccion}">Dirección de entrega:</strong>
+                            <span th:text="${pedido.direccionEntrega}"></span>
+                        </p>
+                        <p style="margin:0 0 16px;">
+                            <strong th:text="#{resumen.metodoPago}">Método de pago:</strong>
+                            <span th:text="${#messages.msgOrNull('pago.' + pedido.metodoPago) ?: pedido.metodoPago}"></span>
+                        </p>
+
+                        <table role="presentation" width="100%" cellpadding="6" cellspacing="0"
+                               style="border-collapse:collapse;font-size:14px;">
+                            <tr style="background:#e9ecef;">
+                                <th align="left" th:text="#{tabla.repuesto}">Repuesto</th>
+                                <th align="center" th:text="#{tabla.cantidad}">Cantidad</th>
+                                <th align="right" th:text="#{tabla.precio}">Precio</th>
+                                <th align="right" th:text="#{tabla.subtotal}">Subtotal</th>
+                            </tr>
+                            <tr th:each="d : ${pedido.detalles}" style="border-bottom:1px solid #dee2e6;">
+                                <td th:text="${d.producto.nombre}"></td>
+                                <td align="center" th:text="${d.cantidad}"></td>
+                                <td align="right"
+                                    th:text="${'₡' + #numbers.formatDecimal(d.precioUnitario, 1, 'COMMA', 2, 'POINT')}"></td>
+                                <td align="right"
+                                    th:text="${'₡' + #numbers.formatDecimal(d.subtotal, 1, 'COMMA', 2, 'POINT')}"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" align="right" style="font-weight:bold;" th:text="#{tabla.total}">Total</td>
+                                <td align="right" style="font-weight:bold;"
+                                    th:text="${'₡' + #numbers.formatDecimal(pedido.total, 1, 'COMMA', 2, 'POINT')}"></td>
+                            </tr>
+                        </table>
+
+                        <p style="margin:20px 0 0;" th:text="#{correo.adjunto}">
+                            Adjuntamos el comprobante en PDF.
+                        </p>
+                        <p style="margin:8px 0 0;" th:text="#{correo.seguimiento}">
+                            Puedes revisar el estado en Mis pedidos.
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="background:#f8f9fa;color:#6c757d;font-size:12px;padding:14px 24px;"
+                        th:text="#{correo.pie}">
+                        Este correo se envió automáticamente, no lo respondas.
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

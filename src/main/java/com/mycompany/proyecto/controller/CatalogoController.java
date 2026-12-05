@@ -36,17 +36,23 @@ public class CatalogoController {
     }
 
     @GetMapping
-    public String listar(@RequestParam(required = false) Long categoria,
+    public String listar(@RequestParam(required = false) String q,
+                         @RequestParam(required = false) Long categoria,
                          @RequestParam(required = false) Long marca,
+                         @RequestParam(required = false) String modelo,
+                         @RequestParam(required = false) Integer anio,
                          @RequestParam(required = false) BigDecimal precioMin,
                          @RequestParam(required = false) BigDecimal precioMax,
                          Model model) {
         model.addAttribute("repuestos",
-                productoService.filtrar(categoria, marca, precioMin, precioMax));
+                productoService.filtrar(q, categoria, marca, modelo, anio, precioMin, precioMax));
         model.addAttribute("categorias", categoriaService.listarActivas());
         model.addAttribute("marcas", marcaService.listar());
+        model.addAttribute("q", q);
         model.addAttribute("categoriaSel", categoria);
         model.addAttribute("marcaSel", marca);
+        model.addAttribute("modelo", modelo);
+        model.addAttribute("anio", anio);
         model.addAttribute("precioMin", precioMin);
         model.addAttribute("precioMax", precioMax);
         return "catalogo/listado";

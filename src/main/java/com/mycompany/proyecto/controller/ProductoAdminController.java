@@ -10,6 +10,7 @@ import com.mycompany.proyecto.domain.Marca;
 import com.mycompany.proyecto.service.ProductoService;
 import com.mycompany.proyecto.service.CategoriaService;
 import com.mycompany.proyecto.service.MarcaService;
+import java.security.Principal;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -97,6 +98,7 @@ public ProductoAdminController(
        @PostMapping("/guardar")
         public String guardar(
                         @ModelAttribute Producto producto,
+                        Principal principal,
                         RedirectAttributes redirect) {
 
 
@@ -111,6 +113,7 @@ public ProductoAdminController(
                     .orElseThrow(() -> new IllegalArgumentException(
                             "error.repuestoNoExiste"));
 
+            int stockAnterior = existente.getStock();
             existente.setCodigo(producto.getCodigo());
             existente.setNombre(producto.getNombre());
             existente.setDescripcion(producto.getDescripcion());
@@ -122,15 +125,19 @@ if (producto.getImagenUrl() != null
     existente.setImagenUrl(producto.getImagenUrl());
 };
             existente.setCompatibilidad(producto.getCompatibilidad());
+            existente.setModelo(producto.getModelo());
+            existente.setAnioDesde(producto.getAnioDesde());
+            existente.setAnioHasta(producto.getAnioHasta());
             existente.setCategoria(producto.getCategoria());
             existente.setMarca(producto.getMarca());
 
-            productoService.guardar(existente);
+            // HU20: si cambió el stock, queda el ajuste en el historial de movimientos
+            productoService.guardarDesdeAdmin(existente, stockAnterior, principal.getName());
 
         } else {
 
             producto.setActivo(true);
-            productoService.guardar(producto);
+            productoService.guardarDesdeAdmin(producto, 0, principal.getName());
         }
 
         redirect.addFlashAttribute("mensaje",

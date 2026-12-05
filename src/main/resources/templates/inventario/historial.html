@@ -27,6 +27,45 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         Volver al inventario
     </a>
 
+    <!-- HU20: filtros del historial -->
+    <form th:action="@{/inventario/historial}" method="get" class="row g-2 align-items-end mb-3">
+        <div class="col-md-3">
+            <label class="form-label" for="productoId" th:text="#{form.repuesto}">Repuesto</label>
+            <select id="productoId" name="productoId" class="form-select">
+                <option value="" th:text="#{comun.todos}">Todos</option>
+                <option th:each="p : ${productos}" th:value="${p.id}"
+                        th:text="${p.codigo + ' - ' + p.nombre}" th:selected="${p.id == productoSel}"></option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="tipo" th:text="#{tabla.tipo}">Tipo</label>
+            <select id="tipo" name="tipo" class="form-select">
+                <option value="" th:text="#{comun.todos}">Todos</option>
+                <option th:each="t : ${tipos}" th:value="${t}"
+                        th:text="#{${'movimiento.' + t}}" th:selected="${t == tipoSel}"></option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="fechaInicio" th:text="#{form.fechaInicial}">Fecha inicial</label>
+            <input type="date" id="fechaInicio" name="fechaInicio" class="form-control" th:value="${fechaInicio}">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label" for="fechaFin" th:text="#{form.fechaFinal}">Fecha final</label>
+            <input type="date" id="fechaFin" name="fechaFin" class="form-control" th:value="${fechaFin}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="referencia" th:text="#{form.referencia}">Referencia</label>
+            <input type="text" id="referencia" name="referencia" class="form-control" maxlength="100"
+                   th:value="${referencia}" th:placeholder="#{movimientos.referenciaPlaceholder}">
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary" th:text="#{comun.filtrar}">Filtrar</button>
+            <a th:href="@{/inventario/historial}" class="btn btn-outline-secondary" th:text="#{comun.limpiar}">Limpiar</a>
+            <span class="ms-auto align-self-center text-muted small"
+                  th:text="#{movimientos.resultados(${#lists.size(movimientos)})}"></span>
+        </div>
+    </form>
+
     <div class="table-responsive">
 
         <table class="table table-striped align-middle">
@@ -41,6 +80,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     <th th:text="#{tabla.stockAnterior}">Stock anterior</th>
                     <th th:text="#{tabla.stockNuevo}">Stock nuevo</th>
                     <th th:text="#{tabla.responsable}">Responsable</th>
+                    <th th:text="#{tabla.referencia}">Referencia</th>
                 </tr>
             </thead>
 
@@ -64,6 +104,16 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                               th:if="${movimiento.tipo == 'AJUSTE'}" th:text="#{movimiento.AJUSTE}">
                             Ajuste
                         </span>
+
+                        <span class="badge bg-danger"
+                              th:if="${movimiento.tipo == 'VENTA'}" th:text="#{movimiento.VENTA}">
+                            Venta
+                        </span>
+
+                        <span class="badge bg-info text-dark"
+                              th:if="${movimiento.tipo == 'DEVOLUCION'}" th:text="#{movimiento.DEVOLUCION}">
+                            Devolución
+                        </span>
                     </td>
 
                     <td th:text="${movimiento.cantidad}"></td>
@@ -74,6 +124,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
                     <td th:text="${movimiento.usuario.nombre}"></td>
 
+                    <td th:text="${movimiento.referencia ?: '—'}"></td>
+
                 </tr>
 
             </tbody>
@@ -83,7 +135,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     </div>
 
     <div class="alert alert-info"
-         th:if="${#lists.isEmpty(movimientos)}" th:text="#{movimientos.vacio}">
+         th:if="${#lists.isEmpty(movimientos)}" th:text="#{movimientos.sinResultados}">
         Todavía no hay movimientos de inventario registrados.
     </div>
 

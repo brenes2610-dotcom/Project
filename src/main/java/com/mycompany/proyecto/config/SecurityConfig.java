@@ -42,6 +42,7 @@ public class SecurityConfig {
                 .requestMatchers("/carrito/**").hasRole("CLIENTE")
                 .requestMatchers("/compra/**").hasRole("CLIENTE")
                 .requestMatchers("/encargos/**").hasRole("CLIENTE")
+                .requestMatchers("/garaje/**").hasRole("CLIENTE")
                 .anyRequest().authenticated())
             .formLogin(form -> form
                 .loginPage("/login")

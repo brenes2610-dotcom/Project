@@ -32,8 +32,15 @@ public class EncargoController {
     }
 
     @GetMapping("/nuevo")
-    public String nuevo(Model model) {
+    public String nuevo(@RequestParam(required = false) Long marca,
+                        @RequestParam(required = false) String modelo,
+                        @RequestParam(required = false) Integer anio,
+                        Model model) {
         model.addAttribute("marcas", marcaService.listar());
+        // HU14: desde "Mi garaje" el formulario llega con el vehículo ya escrito
+        model.addAttribute("marcaSel", marca);
+        model.addAttribute("modelo", modelo);
+        model.addAttribute("anio", anio);
         return "encargos/formulario";
     }
 

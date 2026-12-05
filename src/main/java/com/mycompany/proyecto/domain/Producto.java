@@ -49,6 +49,16 @@ public class Producto implements Serializable{
     @Column(length = 255)
     private String compatibilidad;
 
+    // HU12: modelo y rango de años que sirve. Vacío significa que aplica a cualquier modelo o año
+    @Column(length = 60)
+    private String modelo;
+
+    @Column(name = "anio_desde")
+    private Integer anioDesde;
+
+    @Column(name = "anio_hasta")
+    private Integer anioHasta;
+
     @Column(nullable = false)
     private boolean activo = true;
 
