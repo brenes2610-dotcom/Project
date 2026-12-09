@@ -1,4 +1,8 @@
-CREATE DATABASE IF NOT EXISTS repuestos4x4
+-- Off Road Parts 4x4: script completo de la base de datos.
+-- Se ejecuta de una sola vez: borra la base si existe y la crea de nuevo con sus datos.
+DROP DATABASE IF EXISTS repuestos4x4;
+
+CREATE DATABASE repuestos4x4
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE repuestos4x4;
 
@@ -35,7 +39,7 @@ CREATE TABLE producto (
     id             BIGINT AUTO_INCREMENT PRIMARY KEY,
     codigo         VARCHAR(40)  NOT NULL UNIQUE,
     nombre         VARCHAR(120) NOT NULL,
-    descripcion    TEXT,
+    descripcion    VARCHAR(500),
     precio         DECIMAL(10,2) NOT NULL,
     stock          INT NOT NULL DEFAULT 0,
     imagen_url     VARCHAR(255),
@@ -142,6 +146,6 @@ INSERT INTO marca (nombre) VALUES
 INSERT INTO producto
   (codigo, nombre, descripcion, precio, stock, imagen_url, compatibilidad, categoria_id, marca_id)
 VALUES
-  ('LED-001', 'Barra LED 22"', 'Barra de luz LED doble hilera', 45000.00, 15, 'https://via.placeholder.com/300', 'Universal', 1, 5),
-  ('WIN-001', 'Winch 9500 lb', 'Winch eléctrico con control remoto', 185000.00, 5, 'https://via.placeholder.com/300', 'Toyota Hilux 2005-2020', 2, 1),
-  ('SUS-001', 'Kit de suspensión 2"', 'Lift kit con amortiguadores', 220000.00, 0, 'https://via.placeholder.com/300', 'Jeep Wrangler JK 2007-2018', 3, 2);
+  ('LED-001', 'Barra LED 22"', 'Barra de luz LED doble hilera', 45000.00, 15, '/img/led-001.webp', 'Universal', 1, 5),
+  ('WIN-001', 'Winch 9500 lb', 'Winch eléctrico con control remoto', 185000.00, 5, '/img/win-001.webp', 'Toyota Hilux 2005-2020', 2, 1),
+  ('SUS-001', 'Kit de suspensión 2"', 'Lift kit con amortiguadores', 220000.00, 0, '/img/sus-001.webp', 'Jeep Wrangler JK 2007-2018', 3, 2);
